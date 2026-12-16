@@ -438,6 +438,34 @@
 ]{cover/brought_into_glory_ebook_6_9.pdf}
 
 
+% ----- Copyright -----
+% ----------------------------------------------------------------------
+% Copyright page (verso of the title page)
+% ----------------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\begingroup
+\footnotesize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6\baselineskip}
+
+% ---- 免費彩色電子版（頁面頂端） ----------------------
+\begin{tcolorbox}[colback=white, colframe=black!40, boxrule=0.4pt, arc=1pt,
+ left=8pt, right=8pt, top=6pt, bottom=6pt]
+\setlength{\parskip}{0.5\baselineskip}
+%\textbf{免費彩色電子版}
+感謝您購買本書的紙本版本。凡購買紙本書的讀者，均可免費獲得彩色電子版，方便您在電子裝置上閱讀。領取方式如下：
+\begin{enumerate}[itemsep=0pt, topsep=2pt, leftmargin=1.5em]
+ \item 拍攝購書證明（例如收據或訂單確認資料），或直接拍攝本書的照片。
+ \item 將照片以電子郵件寄給作者：ck2869@columbia.edu。
+ \item 作者收到郵件後，將以電子郵件回覆並提供電子版。
+\end{enumerate}
+%\textbf{使用條款：} 
+電子版僅供購買紙本書的讀者個人使用，不得以任何形式複製、散布、分享或公開上傳。每份電子版均內含專屬的數位識別碼，並與購買者建立對應關係。
+\end{tcolorbox}
+
+%\vspace*{1cm}
+
 
 % =========================
 % Front Matter
@@ -456,11 +484,14 @@
 
 \noindent 
 ISBN：979-8-9825592-3-4 \\
-第一版：2026 年 12 月\\
+第一版：2027 年 1 月
 
 本書任何部分不得以任何形式重製、儲存或傳播（包括電子、機械、影印、錄音或其他方式）。惟依據1976年《美國著作權法》第107條及第108條所規範之合理使用，或用於評論、教學及其他非商業性用途之適當引用，則不在此限。如有意以任何形式重製、儲存或傳播，請取得作者書面同意。
 
 作者與出版者在編寫本書時，盡力求其內容準確與完整；然而，因人的有限，難免仍有疏漏之處。若讀者發現錯誤，懇請不吝指正。凡因使用本書內容所產生之任何結果，作者與出版者不承擔相關責任。
+
+\noindent 與作者聯絡 E-mail: ck2869@columbia.edu
+
 \vfill
 
 \noindent The Innovation Press, \\
@@ -478,8 +509,9 @@ ISBN：979-8-9825592-3-4 \\
 \normalsize{
 \indent 親愛的\underline{\hspace{5cm}}：\\
 
-\indent \indent 如果您偶爾會問天堂是怎麼樣子的，\\
-\indent \indent 讓我邀請您來讀這本書！
+\hspace{1.5cm} 如果您偶爾會問天堂是怎麼樣子的，
+
+\hspace{1.5cm} 讓我邀請您來讀這本書！
 }
 \vspace*{\fill}
 
@@ -528,7 +560,7 @@ ISBN：979-8-9825592-3-4 \\
 \clearpage
 \pagenumbering{arabic}
 
-
+\input{chapters/recommendations.tex}
 \input{chapters/self_preface.tex}
 \input{chapters/ch01.tex}
 \input{chapters/ch02.tex}
@@ -550,10 +582,10 @@ ISBN：979-8-9825592-3-4 \\
 \input{chapters/appendix_teachers.tex}
 \clearpage
 \ClearThumb   % no thumb tab on 推薦的話 and the index
-\input{chapters/recommendations.tex}
-\thispagestyle{empty}
-\mbox{}
-\clearpage
+
+%\thispagestyle{empty}
+%\mbox{}
+%\clearpage
 
 \indexprologue{\noindent{\small\color{black!65}%
   本索引依詞條首字的筆劃，由少至多排序。}\par\bigskip}

@@ -1,12 +1,14 @@
 % ---------- Recommendation page styles (can also go in the preamble) ----------
-% Each recommendation sits in a light panel with a burgundy left rule,
+% Each recommendation sits in a light burgundy panel with a thin frame and a thicker burgundy left rule,
 % echoing the scripture and question boxes inside the book.
-% Panels may break across pages; \nopagebreak keeps the signature with the last lines.
+% Panels may break across pages; \nopagebreak keeps the signature with the last lines,
+% and the \parbox keeps the name and title together so the title cannot
+% land alone on the next page and lose its color.
 \providecommand{\RecSign}[2]{%
   \par\nopagebreak\vspace{2pt}%
-  {\raggedleft\parskip=0pt
+  \noindent\parbox[t]{\linewidth}{\raggedleft
     {\color{burgundy}\bfseries ——\ #1}\\[1pt]
-    {\footnotesize\color{black!65}#2}\par}}
+    {\footnotesize\color{black}#2}}\par}
 
 \ifdefined\RecTitle\else
 \newcommand{\RecTitle}[1]{%
@@ -23,13 +25,13 @@
       width=\textwidth,
       colback=burgundy!3,
       colframe=burgundy!60,
-      boxrule=0pt,
+      boxrule=0.5pt,
       leftrule=2pt,
       arc=0pt,
-      left=10pt, right=8pt, top=8pt, bottom=4pt,
-      before skip=10pt, after skip=14pt,
+      left=10pt, right=8pt, top=6pt, bottom=2pt,
+      before skip=6pt, after skip=8pt,
   ]
-  \setlength{\parindent}{2em}\linespread{1.2}\selectfont
+  \setlength{\parindent}{2em}\linespread{1.15}\selectfont
 }
 {%
   \RecSign{\RecName}{\RecRole}%
@@ -43,11 +45,12 @@
     {\color{burgundy!60}\rule[0.5ex]{0.12\textwidth}{0.4pt}\quad
      \ding{167}\quad
      \rule[0.5ex]{0.12\textwidth}{0.4pt}}
-  \end{center}\vspace{-0.5em}}
+  \end{center}\vspace{-1em}}
 
 
 \chapter*{推薦的話}
 \addcontentsline{toc}{chapter}{推薦的話}
+\markboth{推薦的話}{推薦的話}
 \RecOrnament
 
 \begin{Recommendation}{林恆生牧師}{紐約新城歸正教會華語部牧師}
@@ -60,6 +63,8 @@
 這不僅是一本幫助我們理解《啟示錄》的書，更是一本能夠堅固信心、激勵生命的屬靈讀物。誠摯推薦給每一位渴望深入認識聖經、並活出忠心與盼望的讀者。
 \end{Recommendation}
 
+% One extra line on this page keeps 賴亮全's name and title together on the page.
+\enlargethispage{\baselineskip}
 \begin{Recommendation}{賴亮全\ 弟兄}{國立台灣大學醫學院生理學研究所教授}
 \RecTitle{從同窗到同行：在恩典中奔向榮耀}
 高中時，景光和我都還不認識主。那時的我們意氣風發，以為憑著自己的聰明與努力，就能掌握人生的方向。若有人告訴我，有一天我會為景光一本講述耶穌基督與永恆盼望的書寫推薦，我大概很難想像。然而，神的恩典竟臨到我們。如今，我們成為主內的弟兄，一同奔跑天路。
@@ -70,11 +75,12 @@
 \end{Recommendation}
 
 \begin{Recommendation}{陳坤南\ 弟兄}{詮順耳鼻喉科診所院長}
-景光長老是我的高中同班同學。他多年來曾出版多本專業參考書。難能可貴的是，他在繁忙工作之餘仍忠心服事主，將寫作恩賜用於服事。
+景光是我的高中同班同學。他多年來曾出版多本專業參考書。難能可貴的是，他將寫作恩賜用於服事。
 《被恩典帶入榮耀》以清晰的整理與分析，帶領讀者認識啟示錄，並於附錄中回應常見疑問，參照主流神學觀點加以說明。全書更引導讀者聚焦於耶穌基督必再來，以及信徒經歷苦難後進入榮耀的救恩盼望。無論初讀、重讀，或作為小組查考參考，都是值得推薦的一本好書。
 \end{Recommendation}
 
 \begin{Recommendation}{章文箴\ 弟兄}{中央研究院物理研究所研究員}
 感謝神，景光在本書開頭就標定「基督/羔羊」為啟示錄信息的主軸，這將有助於我們在能學習啟示錄時，在眾多看似糾纏多重的資訊中，不致偏離失焦，得著領受「耶穌基督的啟示」，預備好自己，等候朝見祂。
+
 景光是我在美國唸書同時期信主親愛的弟兄，我們在校園查經班、教會，一起追求主，領受許多主的恩典，如今看到他以生命和文字服事主、服事教會，給了我諸多提醒和激勵，甚願他這本書為主使用，成為許多弟兄姊妹在信仰上的幫助。
 \end{Recommendation}

@@ -94,7 +94,9 @@
 \usepackage{imakeidx}
 \makeindex[intoc, columns=2, columnsep=1.5em, title=Index]
 \indexsetup{level=\chapter*, toclevel=chapter,
-  othercode={\markboth{Index}{Index}\small}}
+  othercode={\markboth{Index}{Index}}}
+% Small type for the index entries (runs inside the two columns)
+\AtBeginDocument{\appto\theindex{\small}}
   
   
 \renewcommand{\listtablename}{List of Tables}
@@ -596,6 +598,9 @@ then this book is for you.
 
 \clearpage
 \ClearThumb   % no thumb tab on the index
+% Index only: no gap between the gold rule and the entries
+\titlespacing*{\chapter}{0pt}{50pt}{0pt}
+\setlength{\multicolsep}{0pt}
 \printindex
 
 \end{document}
