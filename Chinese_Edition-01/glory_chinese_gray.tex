@@ -97,6 +97,11 @@
 \definecolor{reflectgreen}{gray}{0}
 \definecolor{indepthblue}{gray}{0}
 
+% ---------- Light box background for black-and-white print ----------
+% One light gray for every box, the same gray!5 used in the previous book
+% (a 5% black screen), so the two books look alike in print.
+\colorlet{BoxGray}{gray!5}
+
 % ---------- Scripture box ----------
 % Shared list layout for all scripture boxes
 \newcommand{\ScriptureListSetup}{%
@@ -124,7 +129,7 @@
     \begin{tcolorbox}[
         width=\textwidth,
         center,
-        colback=white,
+        colback=BoxGray,
         colframe=black!85,
         enhanced,
         boxrule=0pt,
@@ -161,7 +166,7 @@
       enhanced,
       breakable,
       width=\textwidth,
-      colback=white,
+      colback=BoxGray,
       colframe=black!85,
       boxrule=0pt,
       leftrule=3pt,
@@ -189,7 +194,7 @@
     enhanced,
     breakable,
     width=\textwidth,
-    colback=white,
+    colback=BoxGray,
     colframe=black!85,
     boxrule=0pt,
     leftrule=3pt,
@@ -198,7 +203,7 @@
     before skip=12pt, after skip=12pt,
     fonttitle=\bfseries\color{reflectgreen},
     coltitle=reflectgreen,
-    colbacktitle=white,
+    colbacktitle=BoxGray,
     title={#1},
     attach title to upper={\par\smallskip},
 ]
@@ -215,7 +220,7 @@
     enhanced,
     breakable,
     width=\textwidth,
-    colback=white,
+    colback=BoxGray,
     colframe=black!85,
     boxrule=0.6pt,
     arc=2pt,
@@ -248,7 +253,7 @@
 {%
 \begin{tcolorbox}[
     width=\textwidth,
-    colback=white,
+    colback=BoxGray,
     colframe=black!85,
     colbacktitle=black!85,
     coltitle=white,
@@ -462,7 +467,7 @@
 \setlength{\parskip}{0.6\baselineskip}
 
 % ---- 免費彩色電子版（頁面頂端） ----------------------
-\begin{tcolorbox}[colback=white, colframe=black!85, boxrule=0.4pt, arc=1pt,
+\begin{tcolorbox}[colback=BoxGray, colframe=black!85, boxrule=0.4pt, arc=1pt,
  left=8pt, right=8pt, top=6pt, bottom=6pt]
 \setlength{\parskip}{0.5\baselineskip}
 %\textbf{免費彩色電子版}
