@@ -20,6 +20,10 @@
 \usepackage{etoolbox}                 % load early: \newtoggle is used below
 \PassOptionsToPackage{table}{xcolor}   % row colors in tables
 \usepackage[skins, breakable]{tcolorbox}
+\usepackage{forest,adjustbox}         % tree and fit-to-width for the end-times figures
+\usepackage{needspace}                % keeps 附錄表 caption and header from repeating
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning}
+\input{eschat/eschat-macros}          % shared styles for the end-times timelines
 \usepackage{eso-pic}                  % thumb tabs on the page edge
 \usepackage{caption}
 \DeclareCaptionLabelSeparator{zhcolon}{：}
@@ -591,8 +595,7 @@ ISBN：979-8-9825592-3-4 \\
 \input{chapters/appendix_qa.tex}
 \input{chapters/appendix_endtime.tex}
 \input{chapters/appendix_7years.tex}
-\input{chapters/appendix_rapture.tex}
-\input{chapters/appendix_millennialism.tex}
+\input{chapters/appendix_eschatology.tex}   % replaces appendix_rapture + appendix_millennialism
 \input{chapters/appendix_teachers.tex}
 \clearpage
 \ClearThumb   % no thumb tab on 推薦的話 and the index

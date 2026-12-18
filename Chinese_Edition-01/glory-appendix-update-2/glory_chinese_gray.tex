@@ -1,0 +1,610 @@
+\PassOptionsToPackage{gray}{xcolor}
+\documentclass[12pt,twoside,openany]{book}
+
+% ---------- Page size (6x9) ----------
+\usepackage[
+  paperwidth=6in,
+  paperheight=9in,
+  inner=1in,
+  outer=0.9in,
+  top=1in,
+  bottom=1in
+]{geometry}
+\usepackage{graphicx}
+%\usepackage{footmisc} % in the preamble
+\usepackage[multiple]{footmisc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{indentfirst}   % indent the first paragraph after every heading (Chinese style)
+\usepackage{tocloft}
+\usepackage{etoolbox}                 % load early: \newtoggle is used below
+\PassOptionsToPackage{table}{xcolor}   % row colors in tables
+\usepackage[skins, breakable]{tcolorbox}
+\usepackage{forest,adjustbox}         % tree and fit-to-width for the end-times figures
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning}
+\input{eschat/eschat-macros}          % shared styles for the end-times timelines
+\usepackage{eso-pic}                  % thumb tabs on the page edge
+\usepackage{caption}
+\DeclareCaptionLabelSeparator{zhcolon}{：}
+\captionsetup{labelsep=zhcolon}
+\renewcommand{\tablename}{表}
+\renewcommand{\listtablename}{表目錄}
+\renewcommand{\listfigurename}{圖目錄}
+% center the list titles like your 目錄
+\renewcommand{\cftlottitlefont}{\hfill\Large}
+\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\Large}
+\renewcommand{\cftafterloftitle}{\hfill}
+\newcommand{\fnsep}{\textsuperscript{,}}
+% room for numbers like 2.10
+\setlength{\cfttabnumwidth}{4em}
+\setlength{\cftfignumwidth}{4em}
+
+%\captionsetup[table]{labelformat=empty}
+% ---------- Chinese + font ----------
+\usepackage{fontspec}
+\usepackage{pdfpages} 
+\usepackage{xeCJK}
+\setCJKmainfont{KaiTi} % macOS: Kaiti TC / Windows: KaiTi, DFKai-SB
+\pagenumbering{arabic}
+% ---------- Typography ----------
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.2em}
+\linespread{1.25}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\raggedbottom
+% ---------- TOC ----------
+
+\renewcommand{\contentsname}{\Large{目錄}}
+\renewcommand{\cfttoctitlefont}{\hfill\Large}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\setlength{\cftbeforechapskip}{0.15em}  % space before each chapter entry
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftchapnumwidth}{3.5em}
+\setlist[enumerate]{itemsep=0.8pt, topsep=0pt, parsep=0pt}
+\setlist[itemize]{itemsep=0.8pt, topsep=0pt, parsep=0pt}
+%\newcommand{\subsectiontitle}[1]{%
+%    \vspace{1em}
+%    {\noindent\normalsize\bfseries #1}
+%    \vspace{0.5em}
+%}
+\newcommand{\subsectiontitle}[1]{%
+    \vspace{1em}
+    {\noindent\normalsize\bfseries\color{GospelMaroon} #1}
+    \vspace{0.5em}
+    \addcontentsline{toc}{section}{#1}%
+}
+\usepackage{booktabs}
+% ---------- Colors used by the boxes ----------
+\definecolor{burgundy}{HTML}{800020}
+\definecolor{reflectgreen}{HTML}{2E6B3F}
+\definecolor{indepthblue}{HTML}{1F4E79}
+
+% ---------- Book palette (one place for all colors) ----------
+\definecolor{GospelMaroon}{RGB}{128,30,45}   % headings, tabs, header text
+\definecolor{GospelCream}{RGB}{253,248,238}  % light backgrounds, table stripes
+\definecolor{GospelGold}{RGB}{196,150,60}    % rules and accents
+\definecolor{PrayerGold}{RGB}{250,240,215}   % prayer box background
+
+% ---------- Black-and-white print: every colored text color becomes pure black ----------
+% Gray text prints as a dot screen and looks soft, so headings, labels, running heads,
+% page numbers, captions and the section square all use solid black in this version.
+% Bars and tabs that use these colors (chapter tag, thumb tabs, title bars) become
+% black too, which keeps their white lettering crisp.
+\definecolor{GospelMaroon}{gray}{0}
+\definecolor{burgundy}{gray}{0}
+\definecolor{reflectgreen}{gray}{0}
+\definecolor{indepthblue}{gray}{0}
+
+% ---------- Light box background for black-and-white print ----------
+% One light gray for every box, the same gray!5 used in the previous book
+% (a 5% black screen), so the two books look alike in print.
+\colorlet{BoxGray}{gray!5}
+
+% ---------- Scripture box ----------
+% Shared list layout for all scripture boxes
+\newcommand{\ScriptureListSetup}{%
+    \setlength{\labelwidth}{0.8cm}%
+    \setlength{\labelsep}{0.25cm}%
+    \setlength{\leftmargin}{1.05cm}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+}
+
+\newtoggle{InOuterBox}
+
+\newenvironment{ScriptureBox}
+{%
+  \iftoggle{InOuterBox}{%
+    % inside another box: no frame, so it can split across pages
+    \par\vspace{2pt}\noindent{\color{black!85}\rule{\linewidth}{0.4pt}}\par
+    \linespread{1.1}\selectfont
+    \begin{list}{}{\ScriptureListSetup}%
+  }{%
+    % normal case: shaded, breakable box
+    \begin{tcolorbox}[
+        width=\textwidth,
+        center,
+        colback=BoxGray,
+        colframe=black!85,
+        enhanced,
+        boxrule=0pt,
+        leftrule=3pt,
+        arc=2pt,
+        breakable,
+        left=0pt,
+        right=5pt,
+        top=4pt,
+        bottom=4pt
+    ]
+    \linespread{1.1}\selectfont
+    \begin{list}{}{\ScriptureListSetup}%
+  }%
+}
+{%
+  \iftoggle{InOuterBox}{%
+    \end{list}%
+    \par\noindent{\color{black!85}\rule{\linewidth}{0.4pt}}\par\vspace{2pt}%
+  }{%
+    \end{list}%
+    \end{tcolorbox}%
+  }%
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---------- Scripture box with an observation question (burgundy) ----------
+% \begin{ScriptureBox2}{問題} \item[1:1] ... \end{ScriptureBox2}
+% (the question is optional; without it, only the verses are shown)
+\newcommand{\ScriptureQuestionLabel}{\faSearch\ 觀察：}
+\NewDocumentEnvironment{ScriptureBox2}{+g}
+{%
+  \begin{tcolorbox}[
+      enhanced,
+      breakable,
+      width=\textwidth,
+      colback=BoxGray,
+      colframe=black!85,
+      boxrule=0pt,
+      leftrule=3pt,
+      arc=2pt,
+      left=8pt, right=8pt, top=6pt, bottom=6pt,
+      before skip=12pt, after skip=12pt,
+      segmentation style={black!85, dashed, line width=0.4pt},
+      lower separated=true, middle=5pt,
+      before lower={\setlength{\parindent}{0pt}\linespread{1.1}\selectfont},
+  ]
+  \linespread{1.1}\selectfont
+  \begin{list}{}{\ScriptureListSetup}%
+}
+{%
+  \end{list}%
+  \IfValueT{#1}{\tcblower
+    {\color{burgundy}\bfseries\ScriptureQuestionLabel}#1}%
+  \end{tcolorbox}%
+}
+
+% ---------- Reader question callout (forest green) ----------
+\newenvironment{ReaderQuestion}[1][想一想]
+{%
+\begin{tcolorbox}[
+    enhanced,
+    breakable,
+    width=\textwidth,
+    colback=BoxGray,
+    colframe=black!85,
+    boxrule=0pt,
+    leftrule=3pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    before skip=12pt, after skip=12pt,
+    fonttitle=\bfseries\color{reflectgreen},
+    coltitle=reflectgreen,
+    colbacktitle=BoxGray,
+    title={#1},
+    attach title to upper={\par\smallskip},
+]
+\linespread{1.1}\selectfont
+}
+{%
+\end{tcolorbox}%
+}
+
+% ---------- In-depth analysis box (blue) ----------
+\newenvironment{InDepth}[1][深入分析]
+{%
+\begin{tcolorbox}[
+    enhanced,
+    breakable,
+    width=\textwidth,
+    colback=BoxGray,
+    colframe=black!85,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    before skip=12pt, after skip=12pt,
+    fonttitle=\bfseries,
+    coltitle=white,
+    colbacktitle=black!85,
+    title={\faSearchPlus\ #1},
+]
+\linespread{1.1}\selectfont
+\setlength{\parindent}{2em}%
+}
+{%
+\end{tcolorbox}%
+}
+\newcommand{\InDepthHeading}[1]{%
+  {\noindent\color{indepthblue}\bfseries #1\par}\smallskip}
+
+% One row of a table inside an InDepth box (rows can break across pages)
+\newcommand{\InDepthRow}[3]{%
+  \par\nointerlineskip\noindent
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}|
+                                >{\raggedright\arraybackslash}X|
+                                >{\raggedright\arraybackslash}X}
+  #1 & #2 & #3 \\ \hline
+  \end{tabularx}\par}
+
+\newenvironment{DialogueBox}[1][弟兄對話]
+{%
+\begin{tcolorbox}[
+    width=\textwidth,
+    colback=BoxGray,
+    colframe=black!85,
+    colbacktitle=black!85,
+    coltitle=white,
+    fonttitle=\bfseries,
+    arc=2pt,
+    title={#1},
+    title style={halign=center},
+    boxrule=0.5pt,
+    breakable,
+    center title
+]
+\linespread{1.1}\selectfont
+}
+{%
+\end{tcolorbox}
+}
+
+\usepackage{setspace}
+
+\pretocmd{\tableofcontents}{\begingroup\setstretch{0.95}}{}{}  % TOC line spacing
+\apptocmd{\tableofcontents}{\endgroup}{}{}
+
+
+% small square checkbox
+\newcommand{\CheckBox}{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}%
+  \raisebox{-0.1em}{\fbox{\rule{0pt}{0.75em}\hspace{0.75em}}}}}
+
+% question sentence with a checkbox on the right
+\newcommand{\AskQ}[1]{%
+  \par\noindent
+  \parbox[b]{\dimexpr\linewidth-0.8cm\relax}{#1}%
+  \hfill\CheckBox\par}
+
+% question inside \item: label and checkbox on the first line
+\newcommand{\AskItem}[1]{%
+  \parbox[t]{\dimexpr\linewidth-0.8cm\relax}{#1}%
+  \hfill\CheckBox}
+
+
+% ---------- Headers ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RE]{\small 被恩典帶入榮耀}
+\fancyhead[RO]{\small \leftmark}
+\fancyfoot[LE,RO]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\renewcommand{\chaptermark}[1]{%
+  \markboth{第\arabic{chapter}章\ #1}{}}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[LE,RO]{\textcolor{GospelMaroon}{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\renewcommand{\figurename}{圖}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\usepackage{pifont}
+\usepackage{amssymb}   % for \Box
+% ---------- Chapters in Chinese ----------
+\renewcommand{\chaptername}{}
+\renewcommand{\thechapter}{第\arabic{chapter}章}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+
+%\renewcommand{\thechapter}{第~\arabic{chapter}~章}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+% ---------- Footnotes ----------
+\usepackage{csquotes}
+\newcommand{\sectiontitle}[1]{%
+  \bigskip
+  {\noindent\large\bfseries\color{GospelMaroon}#1}\par
+  \medskip
+}
+\setlength{\footnotemargin}{0pt} % optional: remove indent
+\renewcommand{\footnotelayout}{\raggedright} % left-align footnotes
+\captionsetup[longtable]{
+  skip=0pt
+}
+\usepackage{graphicx} 
+\usepackage{fancyhdr} 
+\pagestyle{fancy} 
+\fancyhf{} 
+\fancyhead[LE]{
+ \includegraphics[height=0.6cm]{images/lamb1.png}
+ \hspace{0em}{\color{GospelMaroon} 被恩典帶入榮耀} } 
+ \fancyhead[RO]{
+ {\color{GospelMaroon}\leftmark}\hspace{0em} 
+ \includegraphics[height=0.6cm]{images/lamb1.png} 
+} 
+\fancyfoot[LE,RO]{\textcolor{GospelMaroon}{\thepage}} 
+% thin gold rule under the running head
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{GospelGold}%
+  \hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+\usepackage{fontawesome5}
+
+% ---------- Index (sorted by stroke count of the first character) ----------
+\usepackage{imakeidx}
+\makeindex[intoc, columns=2, columnsep=1.5em, title=索引]
+\indexsetup{level=\chapter*, toclevel=chapter,
+  othercode={\markboth{索引}{索引}\small}}
+\newcommand{\idx}[2]{\index{#1#2@#2}}   % \idx{stroke count}{term}
+
+
+
+% =====================================================================
+% Color and design layer (no text changes; all styling lives here)
+% =====================================================================
+
+% ---------- Chapter openers ----------
+% Numbered chapters: a maroon tag "第 n 章", a maroon title, and a gold rule.
+\newcommand{\ChapterTag}{%
+  \tikz[baseline=(t.base)]\node[fill=GospelMaroon, text=white,
+    rounded corners=3pt, inner xsep=9pt, inner ysep=5pt,
+    font=\Large\bfseries](t){第\arabic{chapter}章};}
+\titleformat{\chapter}[display]
+  {\SetThumbForChapter\normalfont\raggedright}
+  {\ChapterTag}
+  {0.9em}
+  {\color{GospelMaroon}\huge\bfseries}
+  [\vspace{0.5em}{\color{GospelGold}\titlerule[1.5pt]}]
+% Unnumbered chapters (前言, 目錄, appendices, 索引): title and gold rule only.
+\titleformat{name=\chapter,numberless}[display]
+  {\SetThumbForStarred\normalfont\raggedright}
+  {}
+  {0pt}
+  {\color{GospelMaroon}\huge\bfseries}
+  [\vspace{0.5em}{\color{GospelGold}\titlerule[1.5pt]}]
+\titlespacing*{\chapter}{0pt}{50pt}{30pt}
+
+% ---------- Section headings ----------
+\newcommand{\SectionMark}{\textcolor{black}{\rule{0.55em}{0.55em}}\hspace{0.45em}}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{GospelMaroon}}
+  {\SectionMark\thesection}{0.8em}{}
+\titleformat{name=\section,numberless}
+  {\normalfont\Large\bfseries\color{GospelMaroon}}
+  {}{0pt}{\SectionMark}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{GospelMaroon}}
+  {\thesubsection}{0.8em}{}
+
+% ---------- Captions ----------
+\captionsetup{labelfont={bf,color=GospelMaroon}}
+
+% ---------- Tables: gold-maroon rules, white background ----------
+% Ordinary tables: row 1 is the header, stripes start at row 2 (even rows cream).
+% Longtables: row 1 is the caption, row 2 the header, stripes start at row 3 (odd rows cream).
+% Print version: no row stripes, white background in every table.
+\AtBeginEnvironment{table}{\arrayrulecolor{GospelMaroon!70}}
+\AtBeginEnvironment{longtable}{\arrayrulecolor{GospelMaroon!70}}
+
+% ---------- Thumb tabs on the outer page edge ----------
+% Chapters 1-12 get maroon tabs; appendices get gold tabs (附1 ... 附6)
+% placed below them, so a reader can flip to any part of the book.
+\newtoggle{InAppendix}
+\apptocmd{\appendix}{\global\toggletrue{InAppendix}}{}{}
+\gdef\ThumbText{}
+\newcommand{\ThumbAt}[3]{% #1 = slot, #2 = color, #3 = label
+  \xdef\ThumbY{\the\dimexpr 2.4cm + 0.95cm*(#1-1)\relax}%
+  \gdef\ThumbColor{#2}\gdef\ThumbText{#3}}
+\newcommand{\SetThumbForChapter}{%
+  \ThumbAt{\number\value{chapter}}{GospelMaroon}{\arabic{chapter}}}
+\newcommand{\SetThumbForStarred}{%
+  \iftoggle{InAppendix}%
+    {\ThumbAt{\number\numexpr\value{chapter}+12\relax}{GospelGold!90!black}%
+       {附\arabic{chapter}}}%
+    {\gdef\ThumbText{}}}
+\newcommand{\ClearThumb}{\global\togglefalse{InAppendix}\gdef\ThumbText{}}
+\tikzset{thumbtab/.style={fill=\ThumbColor, text=white,
+  minimum width=1.05cm, minimum height=0.85cm, inner sep=1pt,
+  font=\footnotesize\bfseries}}
+\AddToShipoutPictureBG{%
+  \ifx\ThumbText\empty\else
+  \begin{tikzpicture}[remember picture, overlay]
+    \ifodd\value{page}
+      \node[thumbtab, anchor=north east, rounded corners=2pt]
+        at ([yshift=-\ThumbY]current page.north east) {\hspace*{0.15cm}\ThumbText};
+    \else
+      \node[thumbtab, anchor=north west, rounded corners=2pt]
+        at ([yshift=-\ThumbY]current page.north west) {\ThumbText\hspace*{0.15cm}};
+    \fi
+  \end{tikzpicture}\fi}
+
+%\titleformat{\chapter}
+%  {\color{black}\Huge\bfseries} % format
+%  {\thechapter}                    % 第 n 章
+%  {1cm}                            % separation
+%  {}
+  
+\begin{document}
+
+
+\includepdf[
+  pages=1,
+  fitpaper=true,
+  scale=1
+]{cover/brought_into_glory_ebook_6_9.pdf}
+
+
+% ----- Copyright -----
+% ----------------------------------------------------------------------
+% Copyright page (verso of the title page)
+% ----------------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\begingroup
+\footnotesize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6\baselineskip}
+
+% ---- 免費彩色電子版（頁面頂端） ----------------------
+\begin{tcolorbox}[colback=BoxGray, colframe=black!85, boxrule=0.4pt, arc=1pt,
+ left=8pt, right=8pt, top=6pt, bottom=6pt]
+\setlength{\parskip}{0.5\baselineskip}
+%\textbf{免費彩色電子版}
+感謝您購買本書的紙本版本。凡購買紙本書的讀者，均可免費獲得彩色電子版，方便您在電子裝置上閱讀。領取方式如下：
+\begin{enumerate}[itemsep=0pt, topsep=2pt, leftmargin=1.5em]
+ \item 拍攝購書證明（例如收據或訂單確認資料），或直接拍攝本書的照片。
+ \item 將照片以電子郵件寄給作者：ck2869@columbia.edu。
+ \item 作者收到郵件後，將以電子郵件回覆並提供電子版。
+\end{enumerate}
+%\textbf{使用條款：} 
+電子版僅供購買紙本書的讀者個人使用，不得以任何形式複製、散布、分享或公開上傳。每份電子版均內含專屬的數位識別碼，並與購買者建立對應關係。
+\end{tcolorbox}
+
+%\vspace*{1cm}
+
+
+% =========================
+% Front Matter
+% =========================
+
+%\frontmatter
+%\pagenumbering{arabic}
+
+% ----- Copyright -----
+\thispagestyle{empty}
+\vspace*{\fill}
+\footnotesize
+
+\noindent
+© 2027 Chris Kuo
+
+\noindent 
+ISBN：979-8-9825592-3-4 \\
+第一版：2027 年 1 月
+
+本書任何部分不得以任何形式重製、儲存或傳播（包括電子、機械、影印、錄音或其他方式）。惟依據1976年《美國著作權法》第107條及第108條所規範之合理使用，或用於評論、教學及其他非商業性用途之適當引用，則不在此限。如有意以任何形式重製、儲存或傳播，請取得作者書面同意。
+
+作者與出版者在編寫本書時，盡力求其內容準確與完整；然而，因人的有限，難免仍有疏漏之處。若讀者發現錯誤，懇請不吝指正。凡因使用本書內容所產生之任何結果，作者與出版者不承擔相關責任。
+
+\noindent 與作者聯絡 E-mail: ck2869@columbia.edu
+
+\vfill
+
+\noindent The Innovation Press, \\
+\noindent Ann Arbor, MI 
+\begin{figure}[!htbp]
+  \includegraphics[width=0.20\textwidth]{others/innovation_press.png}% Replace example-image with the filename of your image
+\end{figure}
+\vfill
+
+
+% ----- Copyright -----
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\normalsize{
+\indent 親愛的\underline{\hspace{5cm}}：\\
+
+\hspace{1.5cm} 如果您偶爾會問天堂是怎麼樣子的，
+
+\hspace{1.5cm} 讓我邀請您來讀這本書！
+}
+\vspace*{\fill}
+
+
+
+
+% ----- TOC -----
+% ----- Front Matter -----
+\pagenumbering{roman}
+
+\input{chapters/revelation_gospel_gray.tex}
+\clearpage
+\vspace*{-1.1in}
+\tableofcontents   % spacing is set by \pretocmd in the preamble
+\makeatletter
+\clearpage
+\vspace*{-1.1in}
+%\addcontentsline{toc}{chapter}{表目錄}
+{%
+\setlength{\cftafterlottitleskip}{1em}   % space below 表目錄
+  \setstretch{0.95}%
+  \setlength{\cftbeforetabskip}{0.15em}%   same as \cftbeforechapskip in the TOC
+  \let\addvspace\@gobble
+  \listoftables
+}
+\vspace*{-1cm}
+{%
+\setlength{\cftafterloftitleskip}{1em}   % space below 圖目錄
+  \setstretch{0.95}%
+  \setlength{\cftbeforefigskip}{0.15em}%
+  \let\addvspace\@gobble
+  \let\clearpage\relax
+%  \addcontentsline{toc}{chapter}{圖目錄}
+  \listoffigures
+}
+\makeatother
+
+% Main Matter
+%\mainmatter
+%\pagenumbering{arabic}
+
+% Main Matter
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/recommendations_gray.tex}
+\input{chapters/self_preface.tex}
+\input{chapters/ch01.tex}
+\input{chapters/ch02.tex}
+\input{chapters/ch03.tex}
+\input{chapters/ch04.tex}
+\input{chapters/ch05.tex}
+\input{chapters/ch06.tex}
+\input{chapters/ch07.tex}
+\input{chapters/ch08.tex}
+\input{chapters/ch09.tex}
+\input{chapters/ch10.tex}
+\input{chapters/ch11.tex}
+\input{chapters/ch12.tex}
+\input{chapters/appendix_qa.tex}
+\input{chapters/appendix_endtime.tex}
+\input{chapters/appendix_7years.tex}
+\input{chapters/appendix_eschatology.tex}   % replaces appendix_rapture + appendix_millennialism
+\input{chapters/appendix_teachers.tex}
+\clearpage
+\ClearThumb   % no thumb tab on 推薦的話 and the index
+
+%\thispagestyle{empty}
+%\mbox{}
+%\clearpage
+
+\indexprologue{\noindent{\small\color{black}%
+  本索引依詞條首字的筆劃，由少至多排序。}\par\bigskip}
+\printindex
+
+\end{document}

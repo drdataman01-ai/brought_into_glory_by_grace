@@ -1,0 +1,37 @@
+% fig-eschatology-tree.tex  (English edition: overview of the views)
+% Needs \usepackage{forest,adjustbox} in the preamble.
+\begin{figure}[htbp]
+\centering
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
+\newcommand{\escRow}[1]{\textbf{(#1)}}
+\begin{forest}
+  for tree={
+    grow'=east,
+    draw, rounded corners=2pt, line width=0.5pt,
+    align=center, font=\footnotesize,
+    inner xsep=3pt, inner ysep=2.5pt,
+    l sep=4mm, s sep=2.5mm,
+    edge={line width=0.5pt},
+    parent anchor=east, child anchor=west,
+    if level=1{minimum width=2.9cm}{},
+    if level=2{minimum width=2.9cm}{},
+    if level=3{minimum width=2.6cm}{},
+    edge path={\noexpand\path[\forestoption{edge}]
+      (!u.parent anchor) -- ++(2.5mm,0) |- (.child anchor)\forestoption{edge label};},
+  }
+  [{Views of the\\Millennium\\\scriptsize When does\\\scriptsize Christ return?}
+    [{Premillennialism\\\scriptsize Christ returns\\\scriptsize before the Millennium}
+      [{Historic\\premillennialism \escRow{a}\\\scriptsize Posttribulation\\\scriptsize rapture \escRow{g}}]
+      [{Dispensational\\premillennialism \escRow{b}\\\scriptsize Seven years $=$ 3\escHalf{}\\\scriptsize $+$ 3\escHalf{} (Great Tribulation)}
+        [{Pretribulation\\rapture \escRow{e}\\\scriptsize Before the\\\scriptsize seven years}]
+        [{Midtribulation\\rapture \escRow{f}\\\scriptsize In the middle of\\\scriptsize the seven years}]
+      ]
+    ]
+    [{Postmillennialism \escRow{c}\\\scriptsize Christ returns\\\scriptsize after the Millennium}]
+    [{Amillennialism \escRow{d}\\\scriptsize Millennium $=$\\\scriptsize Church Age}]
+  ]
+\end{forest}
+\end{adjustbox}
+\caption{An overview of the views. A view of the Millennium determines whether Christ returns before or after it. Premillennialism divides further into historic and dispensational forms, and the question of when the Rapture takes place arises mainly within premillennialism. The letters (a)--(d) refer to the rows of Figure~\ref{fig:millennium-compare}, and (e)--(g) refer to the rows of Figure~\ref{fig:rapture-compare}.}
+\label{fig:eschatology-tree}
+\end{figure}
