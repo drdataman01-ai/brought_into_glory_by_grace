@@ -1,17 +1,17 @@
-% fig-millennium-compare.tex  (Figure B: four millennial views, axes aligned)
+% fig-millennium-compare.tex  (中文版：四種千禧年觀，時間軸對齊)
 \begin{figure}[htbp]
 \centering
-\begin{adjustbox}{max width=\linewidth}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
 \begin{tikzpicture}
 
-% (a) historic premillennialism: rapture and return at the end of the tribulation
+% (a) 歷史性前千禧年觀：災難結束時被提並再來
 \begin{scope}[yshift=0cm]
-  \node[esc/rowlabel] at (-0.1,2.45) {(a) 歷史前千禧年觀};
+  \node[esc/rowlabel] at (-0.1,2.45) {(a) 歷史性前千禧年觀};
   \escBaseRow
   \draw[esc/dash] (\escTribStart,-0.12) -- (\escTribStart,0.12);
   \draw[esc/dash] (\escMilEnd,-0.12) -- (\escMilEnd,0.4);
-  \escBrace{\escTribStart}{\escTribMid}{4}{前三年半}
-  \escBrace{\escTribMid}{\escReturn}{4}{後三年半}
+  \escBrace{\escTribStart}{\escTribMid}{4}{前3\escHalf{}年}
+  \escBrace{\escTribMid}{\escReturn}{4}{後3\escHalf{}年}
   \escBrace{\escReturn}{\escMilEnd}{5}{千禧年}
   \escCrowns{7.65}
   \escJesus{\escReturn}
@@ -20,55 +20,55 @@
        {\includegraphics[height=0.95cm]{\escIconDir rapture.png}};
   \escNumL{(5.75,1.85)}{2}{被提}
   \escNumR{(\escReturn+0.3,1.85)}{3}{基督再來}
-  \escNumR{(9.3,0.25)}{6}{新天新地}
+  \escNewEarth{9.05}
 \end{scope}
 
-% (b) dispensational premillennialism: pre-tribulation rapture,
-%     seven years = 3.5 years of false peace + 3.5 years of great tribulation
-\begin{scope}[yshift=-3.85cm]
+% (b) 時代論前千禧年觀：災前被提，
+%     七年 = 三年半假和平 + 三年半大災難
+\begin{scope}[yshift=-4.1cm]
   \node[esc/rowlabel] at (-0.1,2.45) {(b) 時代論前千禧年觀};
   \escBaseRow
   \draw[esc/solid,line width=1.1pt] (\escTribMid,-0.15) -- (\escTribMid,0.15);
   \draw[esc/dash] (\escMilEnd,-0.12) -- (\escMilEnd,0.4);
-  \node[font=\scriptsize,align=center] at ({(\escTribStart+\escTribMid)/2+0.12},0.58)
-       {假和平\\重建聖殿};
-  \node[font=\scriptsize,align=center] at ({(\escTribMid+\escReturn)/2-0.12},0.58)
+  \node[font=\scriptsize,align=center] at ({(\escTribStart+\escTribMid)/2+0.2},0.72)
+       {假和平；\\重建\\聖殿};
+  \node[font=\scriptsize,align=center] at ({(\escTribMid+\escReturn)/2-0.2},0.58)
        {大災難};
-  \escBrace{\escTribStart}{\escTribMid}{4}{前三年半}
-  \escBrace{\escTribMid}{\escReturn}{4}{後三年半}
+  \escBrace{\escTribStart}{\escTribMid}{4}{前3\escHalf{}年}
+  \escBrace{\escTribMid}{\escReturn}{4}{後3\escHalf{}年}
   \escBrace{\escReturn}{\escMilEnd}{5}{千禧年}
   \escCrowns{7.65}
   \escJesus{\escReturn}
   \escRaptureLink{\escTribStart}
-  \escNumR{(9.3,0.25)}{6}{新天新地}
+  \escNewEarth{9.05}
 \end{scope}
 
-% (c) postmillennialism: the millennium is the last stage of the church age
-\begin{scope}[yshift=-7.7cm]
+% (c) 後千禧年觀：千禧年是教會時期的最後階段
+\begin{scope}[yshift=-8.2cm]
   \node[esc/rowlabel] at (-0.1,2.45) {(c) 後千禧年觀};
   \escBaseRow
   \draw[esc/dash] (\escTribStart,-0.12) -- (\escTribStart,0.12);
   \escBrace{\escTribStart}{\escReturn}{5}{千禧年}
   \escJesus{\escReturn}
   \escNumR{(\escReturn+0.3,1.85)}{3}{基督再來}
-  \escNumR{(7.3,0.25)}{6}{新天新地}
+  \escNewEarth{6.9}
 \end{scope}
 
-% (d) amillennialism: the whole church age is the millennium
-\begin{scope}[yshift=-11.55cm]
+% (d) 無千禧年觀：整個教會時期就是千禧年
+\begin{scope}[yshift=-12.3cm]
   \node[esc/rowlabel] at (-0.1,2.45) {(d) 無千禧年觀};
-  \escBaseRow
+  \escBaseRow[above]
   \draw[esc/brace] (0.15,-0.12) -- (\escReturn,-0.12)
        node[midway,below=5pt,font=\scriptsize]
-       {\escNum{5}\,千禧年\,＝\,\escNum{1}\,教會時期};
+       {\escNum{5}\,千禧年\,=\,\escNum{1}\,教會時期};
   \escJesus{\escReturn}
   \escNumR{(\escReturn+0.3,1.85)}{3}{基督再來}
-  \escNumR{(7.3,0.25)}{6}{新天新地}
+  \escNewEarth{6.9}
 \end{scope}
 
 \end{tikzpicture}
 \end{adjustbox}
 
-\caption{千禧年觀的比較。所有觀點都相信基督要再來，差別在於千禧年是在基督再來之前還是之後，以及千禧年是將來的一段時期，還是現今的教會時代。前千禧年觀又分為 (a) 歷史前千禧年觀與 (b) 時代論前千禧年觀；後者把七年災難期分為前三年半的假和平與後三年半的大災難。}
+\caption[千禧年觀的比較]{千禧年觀的比較。這些觀點都相信基督要再來，不同之處在於千禧年是在祂再來之前或之後，以及千禧年是將來的一段時期，還是現今的教會時期。前千禧年觀有兩種形式：(a) 歷史性與 (b) 時代論。時代論把七年災難期分為三年半的假和平與三年半的大災難。}
 \label{fig:millennium-compare}
 \end{figure}

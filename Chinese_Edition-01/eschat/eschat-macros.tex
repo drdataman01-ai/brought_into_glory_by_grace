@@ -1,8 +1,10 @@
-% eschat-macros.tex
-% Shared styles and helpers for the three combined end-times figures.
-% Needs in the preamble: \usepackage{tikz,graphicx,adjustbox}
-%                       \usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning}
-% Icons are read from \escIconDir (default eschat/icons/): church, rapture, jesus, crowns
+% eschat-macros.tex  (中文版)
+% 三張末世論合併圖共用的樣式與輔助指令。
+% 導言區需要：\usepackage{tikz,graphicx,adjustbox,forest}
+%             \usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning}
+% 圖中的「三年半」寫法：3\escHalf{}
+\providecommand{\escHalf}{\ensuremath{\frac{1}{2}}}
+% 圖示讀自 \escIconDir（預設 eschat/icons/）：church, rapture, jesus, crowns
 
 \providecommand{\escIconDir}{eschat/icons/}
 
@@ -18,54 +20,65 @@
   esc/rowlabel/.style = {anchor=west,font=\small\bfseries},
 }
 
-% Horizontal positions (cm), identical in every row of every figure
-\def\escTribStart{3.0}  % start of the seven years
-\def\escTribMid{4.7}    % middle of the seven years
-\def\escReturn{6.4}     % Christ's return
-\def\escMilEnd{8.9}     % end of the millennium
+% 水平位置（cm），每張圖的每一列都相同
+\def\escTribStart{3.0}  % 七年開始
+\def\escTribMid{4.7}    % 七年的中間
+\def\escReturn{6.4}     % 基督再來
+\def\escMilEnd{8.9}     % 千禧年結束
 \def\escAxisEnd{10.6}
 
-% \escNum{n}: circled number usable in running text and in the key
+% \escNum{n}：圓圈數字，可用於內文與圖中
 \newcommand{\escNum}[1]{\tikz[baseline=(n.base)]\node[esc/num](n){#1};}
 
-% Circled number with its word to the right (R) or left (L)
+% 圓圈數字，文字在右（R）或左（L）
 \newcommand{\escNumR}[3]{%
   \node[esc/num] (escN) at #1 {#2};
-  \node[anchor=west,font=\scriptsize,inner sep=1.5pt] at (escN.east) {#3};}
+  \node[anchor=west,font=\scriptsize,inner sep=1.5pt,align=left] at (escN.east) {#3};}
 \newcommand{\escNumL}[3]{%
   \node[esc/num] (escN) at #1 {#2};
-  \node[anchor=east,font=\scriptsize,inner sep=1.5pt] at (escN.west) {#3};}
+  \node[anchor=east,font=\scriptsize,inner sep=1.5pt,align=right] at (escN.west) {#3};}
 
-% Basic row: cross, axis, church, (1)
-\newcommand{\escBaseRow}{%
+% 基本列：十字架、時間軸、教會、(1) 教會時期。
+% \escBaseRow 把「(1) 教會時期」放在軸下；\escBaseRow[above] 放在軸上
+% （用於教會下方已有大括號的情形，如無千禧年觀）。
+\newcommand{\escBaseRow}[1][below]{%
   \draw[line width=1.1pt] (0,-0.22) -- (0,0.22) (-0.16,0.08) -- (0.16,0.08);
   \draw[esc/axis] (0,0) -- (\escAxisEnd,0);
   \node[anchor=south,inner sep=0pt] at (0.8,0.02)
        {\includegraphics[height=0.62cm]{\escIconDir church.png}};
-  \escNumR{(1.38,0.25)}{1}{教會時期}
+  \ifx\relax#1\relax\else
+  \def\escTmp{#1}\def\escAbove{above}%
+  \ifx\escTmp\escAbove
+    \escNumR{(1.38,0.25)}{1}{教會時期}
+  \else
+    \escNumR{(0.65,-0.38)}{1}{教會時期}
+  \fi\fi
 }
 
-% Christ returning at x = #1 (icon and solid tick; number drawn separately)
+% (6) 新天新地，放在軸下，從 x = #1 開始
+\newcommand{\escNewEarth}[1]{\escNumR{(#1,-0.45)}{6}{新天\\新地}}
+
+% 基督在 x = #1 再來（圖示與實線刻度；數字另外標）
 \newcommand{\escJesus}[1]{%
   \draw[esc/solid] (#1,0) -- (#1,0.18);
   \node[anchor=south,inner sep=0pt] at (#1,0.2)
        {\includegraphics[height=1.4cm]{\escIconDir jesus.png}};
 }
 
-% Brace under the axis from #1 to #2, labelled with circled number #3 and word #4
+% 軸下從 #1 到 #2 的大括號，標上圓圈數字 #3 與文字 #4
 \newcommand{\escBrace}[4]{%
   \draw[esc/brace] (#1,-0.12) -- (#2,-0.12)
-       node[midway,below=5pt,font=\scriptsize] {\escNum{#3}\,#4};
+       node[midway,below=4pt,font=\scriptsize,align=center] {\escNum{#3}\,#4};
 }
 
-% Saints reigning (crowns) centred at x = #1
+% 聖徒作王（冠冕），置中於 x = #1
 \newcommand{\escCrowns}[1]{%
   \node[anchor=south,inner sep=0pt] at (#1,0.22)
        {\includegraphics[height=0.42cm]{\escIconDir crowns.png}};
   \node[anchor=south,font=\scriptsize,inner sep=1pt,align=center] at (#1,0.66) {與耶穌\\一同作王};
 }
 
-% Raptured believer at x = #1, joined to Christ's return by a bracket arrow
+% 在 x = #1 被提的信徒，以箭頭連到基督再來
 \newcommand{\escRaptureLink}[1]{%
   \draw[esc/dash,-{Stealth[length=5pt]}] (#1,0) -- (#1,0.55);
   \node[anchor=south,inner sep=0pt] at (#1,0.6)
@@ -74,17 +87,3 @@
   \escNumL{(#1-0.28,1.8)}{2}{被提}
   \escNumR{(\escReturn+0.3,1.8)}{3}{基督再來}
 }
-
-% Key shared by Figures A and B.
-% \escKey  = all six items on two lines; \escKey* = without (2), one line
-\newcommand{\escItem}[2]{\mbox{\escNum{#1}\,#2}}
-\makeatletter
-\newcommand{\escKey}{\@ifstar{\esc@keyB}{\esc@keyA}}
-\newcommand{\esc@keyA}{{\footnotesize
-  \escItem{1}{教會時期}\quad\escItem{2}{信徒被提}\quad\escItem{3}{基督再來}\\[2pt]
-  \escItem{4}{七年災難期}\quad\escItem{5}{千禧年}\quad\escItem{6}{新天新地}\par}}
-\newcommand{\esc@keyB}{{\footnotesize
-  \escItem{1}{教會時期}\enspace\escItem{3}{基督再來}\enspace
-  \escItem{4}{七年災難期}\enspace\escItem{5}{千禧年}\enspace
-  \escItem{6}{新天新地}\par}}
-\makeatother

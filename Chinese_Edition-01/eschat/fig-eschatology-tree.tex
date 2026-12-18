@@ -1,8 +1,8 @@
-% fig-eschatology-tree.tex  (Figure C: overview of the views)
-% Needs \usepackage{forest} in the preamble.
+% fig-eschatology-tree.tex  (中文版：各種觀點概覽)
+% 導言區需要 \usepackage{forest,adjustbox}
 \begin{figure}[htbp]
 \centering
-\begin{adjustbox}{max width=\linewidth}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.72\textheight}
 \newcommand{\escRow}[1]{\textbf{(#1)}}
 \begin{forest}
   for tree={
@@ -15,23 +15,23 @@
     parent anchor=east, child anchor=west,
     if level=1{minimum width=2.6cm}{},
     if level=2{minimum width=2.6cm}{},
-    if level=3{minimum width=2.2cm}{},
+    if level=3{minimum width=2.3cm}{},
     edge path={\noexpand\path[\forestoption{edge}]
       (!u.parent anchor) -- ++(2.5mm,0) |- (.child anchor)\forestoption{edge label};},
   }
   [{千禧年觀\\\scriptsize 基督何時再來？}
-    [{前千禧年觀\\\scriptsize 千禧年之前再來}
-      [{歷史前千禧年觀 \escRow{a}\\\scriptsize 災後被提 \escRow{g}}]
-      [{時代論前千禧年觀 \escRow{b}\\\scriptsize 七年＝前三年半\\\scriptsize ＋後三年半大災難}
-        [{災前被提 \escRow{e}\\\scriptsize 七年開始之前}]
-        [{災中被提 \escRow{f}\\\scriptsize 七年的中間}]
+    [{前千禧年觀\\\scriptsize 基督在千禧年\\\scriptsize 之前再來}
+      [{歷史性\\前千禧年觀 \escRow{a}\\\scriptsize 災後被提 \escRow{g}}]
+      [{時代論\\前千禧年觀 \escRow{b}\\\scriptsize 七年 $=$ 3\escHalf{}\\\scriptsize $+$ 3\escHalf{}（大災難）}
+        [{災前被提 \escRow{e}\\\scriptsize 在七年開始之前}]
+        [{災中被提 \escRow{f}\\\scriptsize 在七年的中間}]
       ]
     ]
-    [{後千禧年觀 \escRow{c}\\\scriptsize 千禧年之後再來}]
-    [{無千禧年觀 \escRow{d}\\\scriptsize 千禧年＝教會時代}]
+    [{後千禧年觀 \escRow{c}\\\scriptsize 基督在千禧年\\\scriptsize 之後再來}]
+    [{無千禧年觀 \escRow{d}\\\scriptsize 千禧年 $=$\\\scriptsize 教會時期}]
   ]
 \end{forest}
 \end{adjustbox}
-\caption{末世觀的整體架構。千禧年觀決定基督在千禧年之前或之後再來。前千禧年觀又分為歷史前千禧年觀與時代論前千禧年觀；被提時間的討論主要發生在前千禧年觀之中。方框中的 (a)–(d) 是附錄圖~\ref{fig:millennium-compare} 的各列，(e)–(g) 是附錄圖~\ref{fig:rapture-compare} 的各列。}
+\caption[千禧年與被提各種觀點概覽]{千禧年與被提各種觀點概覽。對千禧年的看法，決定基督在千禧年之前或之後再來。前千禧年觀又分為歷史性與時代論兩種，而被提時間的問題主要出現在前千禧年觀之內。(a)–(d) 對應附錄圖\ref{fig:millennium-compare}的各列，(e)–(g) 對應附錄圖\ref{fig:rapture-compare}的各列。}
 \label{fig:eschatology-tree}
 \end{figure}
