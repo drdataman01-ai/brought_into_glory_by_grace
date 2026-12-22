@@ -1,0 +1,43 @@
+% fig-sea-beast-zh.tex
+% The features of the beast from the sea (Revelation 13:2--6).
+% Needs: images/sea_beast_features.png, tikz, and the colour "burgundy"
+% (already defined in the book; it turns black in the gray edition).
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\scriptsize,
+              minimum size=4.2mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\footnotesize},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.6mm,width=1.6mm]}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/sea_beast_features.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 leopard
+  \draw[lead] (0.768,0.350) -- (0.700,0.320);
+  \node[num] at (0.775,0.400) {1};
+  \node[lab] at (0.827,0.393) {形狀像豹\\(13:2)};
+  % 2 bear
+  \draw[lead] (0.160,0.290) -- (0.305,0.165);
+  \node[num] at (0.006,0.425) {2};
+  \node[lab] at (0.052,0.418) {腳像熊的腳\\(13:2)};
+  % 3 lion
+  \draw[lead] (0.265,0.625) -- (0.385,0.625);
+  \node[num] at (0.006,0.725) {3};
+  \node[lab] at (0.052,0.718) {口像獅子的口\\(13:2)};
+  % 4 fatal wound
+  \draw[lead] (0.535,0.965) -| (0.420,0.880);
+  \node[num] at (0.540,0.990) {4};
+  \node[lab] at (0.592,0.983) {七頭中有一個似乎受了\\死傷，卻醫好了(13:3)};
+  % 5 blasphemy
+  \draw[lead] (0.590,0.700) -- (0.445,0.610);
+  \node[num] at (0.575,0.785) {5};
+  \node[lab] at (0.627,0.778) {開口說褻瀆神的話\\(13:5--6)};
+  % 6 forty-two months
+  \node[num] at (0.660,0.625) {6};
+  \node[lab] at (0.712,0.618) {可以任意而行\\四十二個月，即\\三年半(13:5)};
+\end{scope}
+\end{tikzpicture}
+\caption{海獸（常被認為是敵基督）的特徵}
+\label{fig:sea-beast-zh}
+\end{figure}
