@@ -1,0 +1,71 @@
+% fig-trumpet-5.tex
+% The fifth trumpet (Revelation 9:1--12).
+% Needs: images/trumpet_5th.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/trumpet_5th.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 face (the line stops short of the eyes)
+  \draw[lead] (0.043,1.007) -- (0.043,0.740) -- (0.217,0.740);
+  \node[num] at (0.004,1.195) {1};
+  \node[lab] at (0.038,1.197) {Human\\faces\\(9:7)};
+  % 2 crown
+  \draw[lead] (0.249,1.007) -- (0.249,0.792);
+  \node[num] at (0.181,1.195) {2};
+  \node[lab] at (0.216,1.197) {Crowns\\of gold\\(9:7)};
+  % 3 hair
+  \draw[lead] (0.376,1.007) -- (0.316,0.762);
+  \node[num] at (0.334,1.195) {3};
+  \node[lab] at (0.369,1.197) {Women's\\hair\\(9:8)};
+  % 4 wings
+  \draw[lead] (0.508,1.007) -- (0.438,0.854);
+  \node[num] at (0.490,1.195) {4};
+  \node[lab] at (0.525,1.197) {Wings thundering\\like chariots\\(9:9)};
+  % 5 smoke
+  \draw[lead] (0.838,1.007) -- (0.732,0.906);
+  \node[num] at (0.820,1.195) {5};
+  \node[lab] at (0.855,1.197) {Smoke from\\the Abyss\\(9:2)};
+  % 6 teeth
+  \draw[lead] (0.186,0.594) -- (0.232,0.674);
+  \node[num] at (0.004,0.622) {6};
+  \node[lab] at (0.038,0.624) {Like lions'\\teeth (9:8)};
+  % 7 tail
+  \draw[lead] (0.831,0.393) -- (0.817,0.479);
+  \node[num] at (0.813,0.391) {7};
+  \node[lab] at (0.848,0.392) {Tails (9:10)\\with stingers};
+  % 8 grass and trees
+  \draw[lead] (0.213,-0.009) -- (0.234,0.147);
+  \node[num] at (0.050,-0.022) {8};
+  \node[lab] at (0.085,-0.021) {Not to harm\\grass or tree\\(9:4)};
+  % 9 breastplate
+  \draw[lead] (0.423,-0.009) -- (0.460,0.329);
+  \node[num] at (0.245,-0.022) {9};
+  \node[lab] at (0.280,-0.021) {Breastplates\\like iron\\(9:9)};
+  % 10 horse
+  \draw[lead] (0.515,-0.009) -- (0.515,0.286);
+  \node[num] at (0.433,-0.022) {10};
+  \node[lab] at (0.468,-0.021) {Like horses\\prepared for\\battle (9:7)};
+  % 11 torment
+  \draw[lead] (0.643,-0.009) -- (0.614,0.102);
+  \node[num] at (0.614,-0.022) {11};
+  \node[lab] at (0.649,-0.021) {Torture for\\five months\\(9:5)};
+  % 12 death flees
+  \draw[lead] (0.838,-0.009) -- (0.838,0.102);
+  \node[num] at (0.788,-0.022) {12};
+  \node[lab] at (0.823,-0.021) {Will seek death\\but not find it\\(9:6)};
+\end{scope}
+\end{tikzpicture}
+\caption{The Fifth Trumpet (Revelation 9:1--12)}
+\label{fig:trumpet-5}
+\end{figure}

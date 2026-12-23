@@ -1,0 +1,38 @@
+% fig-trumpet-4.tex
+% The fourth trumpet (Revelation 8:12).
+% Needs: images/trumpet_4th.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/trumpet_4th.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 sun
+  \draw[lead] (0.501,0.141) -- (0.501,0.375);
+  \node[num] at (0.380,0.134) {1};
+  \node[lab] at (0.415,0.135) {A third of the sun};
+  % 2 moon
+  \draw[lead] (0.785,0.339) -- (0.754,0.427);
+  \node[num] at (0.737,0.333) {2};
+  \node[lab] at (0.772,0.335) {A third of the moon};
+  % 3 stars
+  \draw[lead] (0.710,0.902) -- (0.730,0.695);
+  \node[num] at (0.483,0.967) {3};
+  \node[lab] at (0.518,0.969) {A third of the stars};
+  % 4 day and night: no line, nothing in the picture shows it
+  \node[num] at (0.018,0.186) {4};
+  \node[lab] at (0.053,0.188) {A third of the day\\without light, and also\\a third of the night};
+\end{scope}
+\end{tikzpicture}
+\caption{The Fourth Trumpet (Revelation 8:12)}
+\label{fig:trumpet-4}
+\end{figure}

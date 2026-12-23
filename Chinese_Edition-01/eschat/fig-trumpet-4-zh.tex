@@ -1,0 +1,38 @@
+% fig-trumpet-4-zh.tex
+% The fourth trumpet (Revelation 8:12).
+% Needs: images/trumpet_4th.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/trumpet_4th.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 sun
+  \draw[lead] (0.501,0.141) -- (0.501,0.375);
+  \node[num] at (0.387,0.134) {1};
+  \node[lab] at (0.422,0.135) {日頭的三分之一};
+  % 2 moon
+  \draw[lead] (0.785,0.339) -- (0.754,0.427);
+  \node[num] at (0.761,0.333) {2};
+  \node[lab] at (0.796,0.335) {月亮的三分之一};
+  % 3 stars
+  \draw[lead] (0.710,0.902) -- (0.730,0.695);
+  \node[num] at (0.508,0.967) {3};
+  \node[lab] at (0.543,0.969) {星辰的三分之一};
+  % 4 day and night: no line, nothing in the picture shows it
+  \node[num] at (0.018,0.141) {4};
+  \node[lab] at (0.053,0.142) {白晝的三分之一沒有光\\黑夜也是這樣};
+\end{scope}
+\end{tikzpicture}
+\caption{第四號（8:12）}
+\label{fig:trumpet-4-zh}
+\end{figure}

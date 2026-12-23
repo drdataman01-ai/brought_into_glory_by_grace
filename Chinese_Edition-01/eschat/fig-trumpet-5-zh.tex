@@ -1,0 +1,71 @@
+% fig-trumpet-5-zh.tex
+% The fifth trumpet (Revelation 9:1--12).
+% Needs: images/trumpet_5th.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/trumpet_5th.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 face (the line stops short of the eyes)
+  \draw[lead] (0.043,1.007) -- (0.043,0.740) -- (0.217,0.740);
+  \node[num] at (0.004,1.195) {1};
+  \node[lab] at (0.038,1.197) {好像男人\\的臉面\\(9:7)};
+  % 2 crown
+  \draw[lead] (0.249,1.007) -- (0.249,0.792);
+  \node[num] at (0.185,1.195) {2};
+  \node[lab] at (0.219,1.197) {好像\\金冠冕\\(9:7)};
+  % 3 hair
+  \draw[lead] (0.384,1.007) -- (0.312,0.759);
+  \node[num] at (0.352,1.195) {3};
+  \node[lab] at (0.386,1.197) {像女人\\的頭髮\\(9:8)};
+  % 4 wings
+  \draw[lead] (0.554,1.007) -- (0.437,0.850);
+  \node[num] at (0.522,1.195) {4};
+  \node[lab] at (0.557,1.197) {翅膀的聲音\\好像車馬奔跑\\(9:9)};
+  % 5 smoke
+  \draw[lead] (0.852,1.007) -- (0.717,0.876);
+  \node[num] at (0.824,1.137) {5};
+  \node[lab] at (0.859,1.138) {坑裡的煙\\(9:2)};
+  % 6 teeth
+  \draw[lead] (0.186,0.594) -- (0.232,0.674);
+  \node[num] at (0.004,0.622) {6};
+  \node[lab] at (0.038,0.624) {像獅子\\的牙齒(9:8)};
+  % 7 tail
+  \draw[lead] (0.832,0.393) -- (0.817,0.479);
+  \node[num] at (0.817,0.391) {7};
+  \node[lab] at (0.852,0.392) {尾巴像蠍子\\(9:10)};
+  % 8 grass and trees
+  \draw[lead] (0.213,-0.009) -- (0.234,0.147);
+  \node[num] at (0.078,-0.022) {8};
+  \node[lab] at (0.113,-0.021) {不可傷害\\草和樹木\\(9:4)};
+  % 9 breastplate
+  \draw[lead] (0.444,-0.009) -- (0.460,0.329);
+  \node[num] at (0.298,-0.022) {9};
+  \node[lab] at (0.333,-0.021) {胸前有甲\\好像鐵甲\\(9:9)};
+  % 10 horse
+  \draw[lead] (0.515,-0.009) -- (0.515,0.286);
+  \node[num] at (0.469,-0.022) {10};
+  \node[lab] at (0.504,-0.021) {好像預備\\出戰的馬\\(9:7)};
+  % 11 torment
+  \draw[lead] (0.653,-0.009) -- (0.614,0.102);
+  \node[num] at (0.639,-0.022) {11};
+  \node[lab] at (0.674,-0.021) {受痛苦\\五個月\\(9:5)};
+  % 12 death flees
+  \draw[lead] (0.838,-0.009) -- (0.838,0.102);
+  \node[num] at (0.795,-0.022) {12};
+  \node[lab] at (0.830,-0.021) {要求死\\決不得死\\(9:6)};
+\end{scope}
+\end{tikzpicture}
+\caption{第五號（9:1--12）}
+\label{fig:trumpet-5-zh}
+\end{figure}

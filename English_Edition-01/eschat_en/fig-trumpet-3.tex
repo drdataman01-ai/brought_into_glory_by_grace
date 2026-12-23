@@ -1,0 +1,47 @@
+% fig-trumpet-3.tex
+% The third trumpet (Revelation 8:10--11).
+% Needs: images/trumpet_3rd.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/trumpet_3rd.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 star like a torch
+  \draw[lead] (0.376,0.698) -- (0.439,0.583);
+  \node[num] at (0.121,0.746) {1};
+  \node[lab] at (0.156,0.747) {Great star, blazing\\like a torch};
+  % 2 a third of the rivers
+  \draw[lead] (0.261,0.316) -- (0.245,0.372);
+  \node[num] at (0.264,0.339) {2};
+  \node[lab] at (0.299,0.340) {A third of\\the rivers};
+  % 3 springs
+  \draw[lead] (0.827,0.464) -- (0.766,0.391);
+  \node[num] at (0.824,0.516) {3};
+  \node[lab] at (0.859,0.517) {The springs\\of water};
+  % 4 Wormwood
+  \draw[lead] (0.629,0.618) -- (0.529,0.518);
+  \node[num] at (0.611,0.740) {4};
+  \node[lab] at (0.646,0.741) {The name of the star\\is Wormwood};
+  % 5 waters turned bitter
+  \draw[lead] (0.142,0.141) -- (0.167,0.182);
+  \node[num] at (0.014,0.134) {5};
+  \node[lab] at (0.049,0.135) {A third of the waters\\turned bitter};
+  % 6 many died
+  \draw[lead] (0.847,0.253) -- (0.847,0.203);
+  \node[num] at (0.813,0.375) {6};
+  \node[lab] at (0.848,0.376) {Many people\\died};
+\end{scope}
+\end{tikzpicture}
+\caption{The Third Trumpet (Revelation 8:10--11)}
+\label{fig:trumpet-3}
+\end{figure}

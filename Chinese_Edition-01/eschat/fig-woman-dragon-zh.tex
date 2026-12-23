@@ -1,0 +1,47 @@
+% fig-woman-dragon-zh.tex
+% The woman and the great red dragon (Revelation 12:1--4).
+% Needs: images/woman_and_dragon2.jpg, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/woman_and_dragon2.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 crown of twelve stars
+  \draw[lead] (0.209,0.622) -- (0.324,0.607);
+  \node[num] at (0.009,0.677) {1};
+  \node[lab] at (0.043,0.678) {頭戴十二星\\的冠冕(12:1)};
+  % 2 with child
+  \draw[lead] (0.253,0.522) -- (0.315,0.516);
+  \node[num] at (0.004,0.551) {2};
+  \node[lab] at (0.038,0.552) {婦人懷了孕(12:2)};
+  % 3 dragon
+  \draw[lead] (0.414,0.928) -- (0.489,0.866);
+  \node[num] at (0.195,0.987) {3};
+  \node[lab] at (0.229,0.988) {一條大紅龍\\七頭十角(12:3)};
+  % 4 seven crowns
+  \draw[lead] (0.414,0.798) -- (0.484,0.758);
+  \node[num] at (0.195,0.863) {4};
+  \node[lab] at (0.229,0.865) {七頭上戴著\\七個冠冕(12:3)};
+  % 5 tail
+  \draw[lead] (0.187,0.232) -- (0.315,0.264);
+  \node[num] at (0.006,0.264) {5};
+  \node[lab] at (0.040,0.266) {尾巴拖拉著\\天上星辰的\\三分之一\\(12:4)};
+  % 6 waiting to devour the child
+  \draw[lead] (0.378,0.688) -- (0.402,0.651);
+  \node[num] at (0.170,0.740) {6};
+  \node[lab] at (0.205,0.741) {要吞喫(12:4)\\他的孩子};
+\end{scope}
+\end{tikzpicture}
+\caption{婦人與大紅龍（12:1--4）}
+\label{fig:woman-dragon-zh}
+\end{figure}

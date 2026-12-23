@@ -1,0 +1,39 @@
+% fig-three-angels-zh.tex
+% The three angels (Revelation 14:6--11).
+% Needs: images/eternal_gospel.jpg, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=0.8\textwidth]{images/eternal_gospel.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 first angel
+  \draw[lead] (0.566,0.875) -- (0.566,0.789);
+  \node[num] at (0.343,0.993) {1};
+  \node[lab] at (0.386,0.994) {第一位天使\\應當敬畏神\\將榮耀歸給他(14:7)};
+  % 2 eternal gospel
+  \draw[lead] (0.873,0.618) -- (0.815,0.607);
+  \node[num] at (0.877,0.636) {2};
+  \node[lab] at (0.920,0.637) {永遠的\\福音\\(14:6)};
+  % 3 second angel
+  \draw[lead] (0.169,0.618) -- (0.195,0.491);
+  \node[num] at (0.002,0.735) {3};
+  \node[lab] at (0.045,0.735) {第二位天使\\巴比倫大城\\傾倒了(14:8)};
+  % 4 third angel
+  \draw[lead] (0.786,0.250) -- (0.730,0.268);
+  \node[num] at (0.791,0.273) {4};
+  \node[lab] at (0.834,0.274) {第三位天使\\若有人拜獸\\和獸像(14:9)};
+\end{scope}
+\end{tikzpicture}
+\caption{三位天使的宣告（14:6--11）}
+\label{fig:three-angels-zh}
+\end{figure}

@@ -1,0 +1,43 @@
+% fig-woman-flight-zh.tex
+% The woman flees into the wilderness (Revelation 12:14--17).
+% Needs: images/woman_fly_away.jpg, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/woman_fly_away.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 eagle wings
+  \draw[lead] (0.740,0.944) -- (0.711,0.887);
+  \node[num] at (0.741,0.984) {1};
+  \node[lab] at (0.776,0.985) {大鷹的兩個翅膀\\賜給婦人(12:14)};
+  % 2 flight
+  \draw[lead] (0.800,0.441) -- (0.733,0.481);
+  \node[num] at (0.804,0.468) {2};
+  \node[lab] at (0.838,0.469) {飛到曠野\\躲避那蛇\\(12:14)};
+  % 3 water like a river
+  \draw[lead] (0.434,-0.008) -- (0.429,0.222);
+  \node[num] at (0.341,-0.017) {3};
+  \node[lab] at (0.376,-0.016) {蛇從口中吐出水來\\像河一樣(12:15)};
+  % 4 the earth swallows it
+  \draw[lead] (0.768,0.114) -- (0.755,0.186);
+  \node[num] at (0.711,0.106) {4};
+  \node[lab] at (0.746,0.108) {地開口吞了從龍口\\吐出來的水(12:16)};
+  % 5 dragon enraged
+  \draw[lead] (0.313,0.652) -- (0.313,0.564);
+  \node[num] at (0.284,0.840) {5};
+  \node[lab] at (0.319,0.842) {龍向\\婦人發怒\\(12:17)};
+\end{scope}
+\end{tikzpicture}
+\caption{婦人逃到曠野（12:14--17）}
+\label{fig:woman-flight-zh}
+\end{figure}

@@ -1,0 +1,47 @@
+% fig-trumpet-3-zh.tex
+% The third trumpet (Revelation 8:10--11).
+% Needs: images/trumpet_3rd.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/trumpet_3rd.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 star like a torch
+  \draw[lead] (0.376,0.698) -- (0.439,0.583);
+  \node[num] at (0.199,0.733) {1};
+  \node[lab] at (0.234,0.734) {燒著的大星\\好像火把};
+  % 2 a third of the rivers
+  \draw[lead] (0.261,0.316) -- (0.245,0.372);
+  \node[num] at (0.264,0.339) {2};
+  \node[lab] at (0.299,0.340) {落在江河的\\三分之一};
+  % 3 springs
+  \draw[lead] (0.824,0.451) -- (0.766,0.391);
+  \node[num] at (0.820,0.492) {3};
+  \node[lab] at (0.855,0.493) {眾水的泉源};
+  % 4 Wormwood
+  \draw[lead] (0.629,0.659) -- (0.529,0.518);
+  \node[num] at (0.611,0.720) {4};
+  \node[lab] at (0.646,0.721) {這星名叫茵蔯};
+  % 5 waters become wormwood
+  \draw[lead] (0.142,0.141) -- (0.167,0.182);
+  \node[num] at (0.014,0.134) {5};
+  \node[lab] at (0.049,0.135) {眾水的三分之一\\變為茵蔯};
+  % 6 many died
+  \draw[lead] (0.847,0.255) -- (0.847,0.203);
+  \node[num] at (0.792,0.378) {6};
+  \node[lab] at (0.827,0.379) {因水變苦\\就死了許多人};
+\end{scope}
+\end{tikzpicture}
+\caption{第三號（8:10--11）}
+\label{fig:trumpet-3-zh}
+\end{figure}

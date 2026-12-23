@@ -1,0 +1,51 @@
+% fig-trumpet-6-zh.tex
+% The sixth trumpet (Revelation 9:13--21).
+% Needs: images/trumpet_6th.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/trumpet_6th.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 horsemen
+  \draw[lead] (0.047,1.007) -- (0.047,0.659);
+  \node[num] at (0.004,1.195) {1};
+  \node[lab] at (0.038,1.197) {馬軍\\有二萬萬\\(9:16)};
+  % 2 breastplates
+  \draw[lead] (0.477,1.007) -- (0.477,0.758);
+  \node[num] at (0.398,1.195) {2};
+  \node[lab] at (0.433,1.197) {胸前有甲\\如火\\(9:17)};
+  % 3 lion heads
+  \draw[lead] (0.616,1.007) -- (0.616,0.785);
+  \node[num] at (0.604,1.195) {3};
+  \node[lab] at (0.638,1.197) {馬的頭\\好像獅子頭\\(9:17)};
+  % 4 smoke
+  \draw[lead] (0.930,1.007) -- (0.930,0.681);
+  \node[num] at (0.881,1.137) {4};
+  \node[lab] at (0.915,1.138) {有煙\\(9:17)};
+  % 5 fire and sulphur
+  \draw[lead] (0.788,0.365) -- (0.754,0.323);
+  \node[num] at (0.771,0.544) {5};
+  \node[lab] at (0.805,0.546) {有火、有硫磺\\從馬的口中出來\\(9:17)};
+  % 6 serpent tails
+  \draw[lead] (0.229,-0.009) -- (0.229,0.203);
+  \node[num] at (0.178,-0.022) {6};
+  \node[lab] at (0.212,-0.021) {尾巴像蛇\\並且有頭\\(9:19)};
+  % 7 a third killed
+  \draw[lead] (0.625,-0.009) -- (0.625,0.089);
+  \node[num] at (0.568,-0.022) {7};
+  \node[lab] at (0.603,-0.021) {殺了人的\\三分之一\\(9:18)};
+\end{scope}
+\end{tikzpicture}
+\caption{第六號（9:13--21）}
+\label{fig:trumpet-6-zh}
+\end{figure}

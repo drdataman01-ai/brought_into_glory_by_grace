@@ -1,0 +1,47 @@
+% fig-trumpet-1.tex
+% The first trumpet (Revelation 8:7).
+% Needs: images/trumpet_1st.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/trumpet_1st.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 hail
+  \draw[lead] (0.288,0.827) -- (0.321,0.785);
+  \node[num] at (0.213,0.859) {1};
+  \node[lab] at (0.248,0.861) {Hail};
+  % 2 fire
+  \draw[lead] (0.284,0.701) -- (0.327,0.688);
+  \node[num] at (0.206,0.733) {2};
+  \node[lab] at (0.241,0.734) {Fire};
+  % 3 blood
+  \draw[lead] (0.408,0.590) -- (0.446,0.562);
+  \node[num] at (0.192,0.622) {3};
+  \node[lab] at (0.227,0.624) {Mixed with blood};
+  % 4 a third of the earth
+  \draw[lead] (0.714,0.100) -- (0.604,0.102);
+  \node[num] at (0.717,0.130) {4};
+  \node[lab] at (0.752,0.132) {A third of the earth\\burned up};
+  % 5 a third of the trees
+  \draw[lead] (0.763,0.513) -- (0.763,0.427);
+  \node[num] at (0.700,0.635) {5};
+  \node[lab] at (0.734,0.637) {A third of the trees\\burned up};
+  % 6 all the green grass
+  \draw[lead] (0.284,0.102) -- (0.384,0.125);
+  \node[num] at (0.028,0.130) {6};
+  \node[lab] at (0.063,0.132) {All the green grass\\burned up};
+\end{scope}
+\end{tikzpicture}
+\caption{The First Trumpet (Revelation 8:7)}
+\label{fig:trumpet-1}
+\end{figure}
