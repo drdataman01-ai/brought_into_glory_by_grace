@@ -1,0 +1,46 @@
+% fig-four-living-creatures-zh.tex
+% The four living creatures (Revelation 4:6--8).
+% Needs: images/four_living_creatures.jpg, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth, trim=100 50 100 30, clip]{images/four_living_creatures.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 lion (the line stops at the mane)
+  \draw[lead] (0.277,0.747) -- (0.276,0.559);
+  \node[num] at (0.179,0.907) {1};
+  \node[lab] at (0.213,0.909) {第一個活物\\像獅子(4:7)};
+  % 2 ox
+  \draw[lead] (0.511,-0.008) -- (0.511,0.206);
+  \node[num] at (0.430,-0.017) {2};
+  \node[lab] at (0.465,-0.015) {第二個\\像牛犢(4:7)};
+  % 3 man (the line stops at the hair)
+  \draw[lead] (0.667,1.010) -- (0.778,0.515);
+  \node[num] at (0.562,1.172) {3};
+  \node[lab] at (0.596,1.174) {第三個\\臉面像人(4:7)};
+  % 4 eagle
+  \draw[lead] (0.832,1.010) -- (0.829,0.916);
+  \node[num] at (0.795,1.172) {4};
+  \node[lab] at (0.830,1.174) {第四個\\像飛鷹(4:7)};
+  % 5 six wings
+  \draw[lead] (0.489,1.008) -- (0.496,0.868);
+  \node[num] at (0.259,1.096) {5};
+  \node[lab] at (0.294,1.098) {各有六個翅膀(4:8)};
+  % 6 eyes: no line, the picture hardly shows them
+  \node[num] at (0.646,-0.017) {6};
+  \node[lab] at (0.680,-0.015) {遍體內外都滿了眼睛(4:8)};
+\end{scope}
+\end{tikzpicture}
+\caption{四活物（4:6--8）}
+\label{img:four_living_creatures.jpg}
+\end{figure}
