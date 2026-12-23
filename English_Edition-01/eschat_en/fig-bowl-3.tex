@@ -1,0 +1,35 @@
+% fig-bowl-3.tex
+% The third bowl (Revelation 16:4).
+% Needs: images/bowl_3.png, tikz, and the colour "burgundy"
+% (already defined in the book).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/bowl_3.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 angel and bowl
+  \draw[lead] (0.503,0.738) -- (0.621,0.686);
+  \node[num] at (0.252,0.817) {1};
+  \node[lab] at (0.287,0.818) {Third angel pours his\\bowl on the rivers};
+  % 2 springs
+  \draw[lead] (0.901,0.630) -- (0.898,0.543);
+  \node[num] at (0.853,0.759) {2};
+  \node[lab] at (0.887,0.761) {Springs\\of water};
+  % 3 water turned to blood
+  \draw[lead] (0.395,0.162) -- (0.395,0.232);
+  \node[num] at (0.358,0.155) {3};
+  \node[lab] at (0.393,0.157) {They became blood};
+\end{scope}
+\end{tikzpicture}
+\caption{The Third Bowl (Revelation 16:4)}
+\label{fig:bowl-3}
+\end{figure}

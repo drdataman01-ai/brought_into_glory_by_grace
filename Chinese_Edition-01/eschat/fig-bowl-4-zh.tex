@@ -1,0 +1,39 @@
+% fig-bowl-4-zh.tex
+% The fourth bowl (Revelation 16:8--9).
+% Needs: images/bowl_4.png, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/bowl_4.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 bowl
+  \draw[lead] (0.793,0.839) -- (0.719,0.742);
+  \node[num] at (0.779,0.966) {1};
+  \node[lab] at (0.814,0.968) {把碗倒在\\日頭上(16:8)};
+  % 2 sun
+  \draw[lead] (0.346,0.895) -- (0.409,0.847);
+  \node[num] at (0.120,0.958) {2};
+  \node[lab] at (0.154,0.959) {叫日頭能\\用火烤人(16:8)};
+  % 3 people curse God
+  \draw[lead] (0.287,-0.012) -- (0.287,0.059);
+  \node[num] at (0.191,-0.020) {3};
+  \node[lab] at (0.226,-0.019) {人被大熱所烤\\就褻瀆神之名(16:9)};
+  % 4 no repentance
+  \draw[lead] (0.841,-0.012) -- (0.841,0.064);
+  \node[num] at (0.688,-0.020) {4};
+  \node[lab] at (0.723,-0.019) {並不悔改\\將榮耀歸給神(16:9)};
+\end{scope}
+\end{tikzpicture}
+\caption{第四碗（16:8--9）}
+\label{fig:bowl-4-zh}
+\end{figure}

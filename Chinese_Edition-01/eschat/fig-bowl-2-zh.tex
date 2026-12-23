@@ -1,0 +1,35 @@
+% fig-bowl-2-zh.tex
+% The second bowl (Revelation 16:3).
+% Needs: images/bowl_2.png, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/bowl_2.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 angel and bowl
+  \draw[lead] (0.576,0.841) -- (0.646,0.662);
+  \node[num] at (0.423,0.966) {1};
+  \node[lab] at (0.457,0.968) {第二位天使\\把碗倒在海裡};
+  % 2 sea turned to blood
+  \draw[lead] (0.538,0.547) -- (0.576,0.417);
+  \node[num] at (0.355,0.671) {2};
+  \node[lab] at (0.390,0.672) {海就變成血\\好像死人的血};
+  % 3 living things died
+  \draw[lead] (0.639,-0.012) -- (0.639,0.108);
+  \node[num] at (0.538,-0.020) {3};
+  \node[lab] at (0.573,-0.019) {海中的活物都死了};
+\end{scope}
+\end{tikzpicture}
+\caption{第二碗（16:3）}
+\label{fig:bowl-2-zh}
+\end{figure}

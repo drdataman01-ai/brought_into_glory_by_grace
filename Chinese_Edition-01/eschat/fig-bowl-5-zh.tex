@@ -1,0 +1,42 @@
+% fig-bowl-5-zh.tex
+% The fifth bowl (Revelation 16:10--11).
+% Needs: images/bowl_5.png, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/bowl_5.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 bowl
+  \draw[lead] (0.192,-0.012) -- (0.192,0.117);
+  \node[num] at (0.058,-0.020) {1};
+  \node[lab] at (0.092,-0.019) {把碗倒在獸的座位上(16:10)};
+  % 2 darkness: no line, the picture does not show it
+  \node[num] at (0.719,0.949) {2};
+  \node[lab] at (0.754,0.951) {獸的國\\就黑暗了(16:10)};
+  % 3 gnawing tongues (the line stops at the hair)
+  \draw[lead] (0.414,0.823) -- (0.414,0.630);
+  \node[num] at (0.384,0.949) {3};
+  \node[lab] at (0.418,0.951) {人因疼痛\\就咬自己的舌頭(16:10)};
+  % 4 pains and sores
+  \draw[lead] (0.596,-0.012) -- (0.596,0.222);
+  \node[num] at (0.537,-0.020) {4};
+  \node[lab] at (0.571,-0.019) {所受的疼痛和生的瘡(16:11)};
+  % 5 cursing God
+  \draw[lead] (0.251,0.823) -- (0.261,0.772);
+  \node[num] at (0.091,0.949) {5};
+  \node[lab] at (0.126,0.951) {褻瀆天上的神\\並不悔改(16:11)};
+\end{scope}
+\end{tikzpicture}
+\caption{第五碗（16:10--11）}
+\label{fig:bowl-5-zh}
+\end{figure}

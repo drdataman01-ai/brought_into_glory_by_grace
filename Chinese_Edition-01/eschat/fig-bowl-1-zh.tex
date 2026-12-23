@@ -1,0 +1,43 @@
+% fig-bowl-1-zh.tex
+% The first bowl (Revelation 16:2).
+% Needs: images/bowl_1.png, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/bowl_1.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 angel and bowl
+  \draw[lead] (0.219,0.746) -- (0.363,0.729);
+  \node[num] at (0.017,0.817) {1};
+  \node[lab] at (0.052,0.819) {第一位天使\\把碗倒在地上};
+  % 2 image of the beast
+  \draw[lead] (0.824,0.771) -- (0.775,0.720);
+  \node[num] at (0.827,0.810) {2};
+  \node[lab] at (0.862,0.812) {獸像};
+  % 3 sores
+  \draw[lead] (0.159,-0.012) -- (0.144,0.080);
+  \node[num] at (0.058,-0.020) {3};
+  \node[lab] at (0.092,-0.019) {惡而且毒的瘡};
+  % 4 worshipers of the image
+  \draw[lead] (0.673,-0.012) -- (0.729,0.144);
+  \node[num] at (0.538,-0.020) {4};
+  \node[lab] at (0.573,-0.019) {拜獸像的人};
+  % 5 people with the mark
+  \draw[lead] (0.846,-0.012) -- (0.846,0.217);
+  \node[num] at (0.779,-0.020) {5};
+  \node[lab] at (0.813,-0.019) {有獸印記的人};
+\end{scope}
+\end{tikzpicture}
+\caption{第一碗（16:2）}
+\label{fig:bowl-1-zh}
+\end{figure}

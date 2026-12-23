@@ -1,0 +1,35 @@
+% fig-bowl-3-zh.tex
+% The third bowl (Revelation 16:4).
+% Needs: images/bowl_3.png, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/bowl_3.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 angel and bowl
+  \draw[lead] (0.525,0.738) -- (0.621,0.686);
+  \node[num] at (0.323,0.817) {1};
+  \node[lab] at (0.357,0.818) {第三位天使\\把碗倒在江河};
+  % 2 springs
+  \draw[lead] (0.901,0.658) -- (0.898,0.543);
+  \node[num] at (0.807,0.724) {2};
+  \node[lab] at (0.842,0.726) {眾水的泉源};
+  % 3 water turned to blood
+  \draw[lead] (0.395,0.162) -- (0.395,0.232);
+  \node[num] at (0.358,0.155) {3};
+  \node[lab] at (0.393,0.157) {水就變成血了};
+\end{scope}
+\end{tikzpicture}
+\caption{第三碗（16:4）}
+\label{fig:bowl-3-zh}
+\end{figure}
