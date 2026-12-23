@@ -1,0 +1,55 @@
+% fig-white-horse-zh.tex
+% Christ on the white horse (Revelation 19:11--16).
+% Needs: images/christ_blood_white_horse.jpg, tikz, and the colour "burgundy"
+% (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/christ_blood_white_horse.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 white horse
+  \draw[lead] (0.415,-0.009) -- (0.419,0.193);
+  \node[num] at (0.213,-0.018) {1};
+  \node[lab] at (0.248,-0.017) {一匹白馬(19:11)};
+  % 2 the rider
+  \draw[lead] (0.462,1.013) -- (0.475,0.797);
+  \node[num] at (0.433,1.137) {2};
+  \node[lab] at (0.468,1.138) {誠信真實\\(19:11)};
+  % 3 crowns
+  \draw[lead] (0.639,1.013) -- (0.538,0.889);
+  \node[num] at (0.625,1.137) {3};
+  \node[lab] at (0.660,1.138) {頭上戴著\\許多冠冕(19:12)};
+  % 4 robe
+  \draw[lead] (0.398,1.013) -- (0.420,0.745);
+  \node[num] at (0.202,1.137) {4};
+  \node[lab] at (0.237,1.138) {穿著濺了血\\的衣服(19:13)};
+  % 5 armies of heaven
+  \draw[lead] (0.170,0.219) -- (0.170,0.362);
+  \node[num] at (0.064,0.212) {5};
+  \node[lab] at (0.099,0.214) {天上的眾軍\\騎著白馬(19:14)};
+  % 6 sword
+  \draw[lead] (0.664,-0.009) -- (0.771,0.312);
+  \node[num] at (0.490,-0.018) {6};
+  \node[lab] at (0.525,-0.017) {有利劍從\\他口中出來(19:15)};
+  % 7 iron scepter
+  \draw[lead] (0.317,0.724) -- (0.388,0.724);
+  \node[num] at (0.089,0.785) {7};
+  \node[lab] at (0.123,0.786) {必用鐵杖\\轄管他們(19:15)};
+  % 8 winepress
+  \draw[lead] (0.852,-0.009) -- (0.852,0.102);
+  \node[num] at (0.771,-0.018) {8};
+  \node[lab] at (0.805,-0.017) {全能神烈怒\\的酒醡(19:15)};
+\end{scope}
+\end{tikzpicture}
+\caption{騎白馬的萬王之王（19:11--16）}
+\label{fig:white-horse-zh}
+\end{figure}

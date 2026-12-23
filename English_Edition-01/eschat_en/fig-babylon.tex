@@ -1,0 +1,43 @@
+% fig-babylon.tex
+% Babylon on the scarlet beast (Revelation 17:3--5).
+% Needs: images/babylon_harlot.jpg, tikz, and the colour "burgundy"
+% (already defined in the book).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/babylon_harlot.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 woman on the beast
+  \draw[lead] (0.629,1.014) -- (0.651,0.878);
+  \node[num] at (0.377,1.153) {1};
+  \node[lab] at (0.411,1.155) {A woman sitting on\\a scarlet beast (17:3)};
+  % 2 heads and horns
+  \draw[lead] (0.221,0.858) -- (0.254,0.922);
+  \node[num] at (0.003,0.915) {2};
+  \node[lab] at (0.038,0.916) {Seven heads and\\ten horns (17:3)};
+  % 3 jewels
+  \draw[lead] (0.781,0.740) -- (0.767,0.736);
+  \node[num] at (0.778,0.815) {3};
+  \node[lab] at (0.813,0.817) {Gold, precious\\stones and pearls\\(17:4)};
+  % 4 golden cup
+  \draw[lead] (0.787,0.936) -- (0.773,0.886);
+  \node[num] at (0.782,0.997) {4};
+  \node[lab] at (0.817,0.999) {Golden cup (17:4)};
+  % 5 name on the forehead (the line stops above the eyes)
+  \draw[lead] (0.717,1.014) -- (0.699,0.869);
+  \node[num] at (0.673,1.153) {5};
+  \node[lab] at (0.708,1.155) {Name on her forehead:\\Babylon the Great (17:5)};
+\end{scope}
+\end{tikzpicture}
+\caption{Babylon on the Scarlet Beast (Revelation 17:3--5)}
+\label{fig:babylon}
+\end{figure}
