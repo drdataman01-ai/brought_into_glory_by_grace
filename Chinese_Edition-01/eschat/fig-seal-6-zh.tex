@@ -1,0 +1,55 @@
+% fig-seal-6-zh.tex
+% The sixth seal (Revelation 6:12--15).
+% Needs: images/seal_6th.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/seal_6th.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 the sun black
+  \draw[lead] (0.130,1.007) -- (0.135,0.860);
+  \node[num] at (0.020,1.150) {1};
+  \node[lab] at (0.054,1.152) {日頭變黑\\像毛布(6:12)};
+  % 2 the moon like blood
+  \draw[lead] (0.870,1.007) -- (0.870,0.860);
+  \node[num] at (0.790,1.150) {2};
+  \node[lab] at (0.824,1.152) {滿月變紅\\像血(6:12)};
+  % 3 stars falling
+  \draw[lead] (0.655,0.465) -- (0.548,0.460);
+  \node[num] at (0.660,0.520) {3};
+  \node[lab] at (0.694,0.522) {天上的星辰\\墜落於地\\(6:13)};
+  % 4 fig tree
+  \draw[lead] (0.485,0.350) -- (0.325,0.352);
+  \node[num] at (0.490,0.375) {4};
+  \node[lab] at (0.524,0.377) {如同無花果樹\\(6:13)};
+  % 5 sky like a scroll
+  \draw[lead] (0.500,1.007) -- (0.500,0.930);
+  \node[num] at (0.360,1.150) {5};
+  \node[lab] at (0.394,1.152) {天就挪移、好像書卷\\被捲起來(6:14)};
+  % 6 mountains and islands
+  \draw[lead] (0.805,-0.015) -- (0.850,0.335);
+  \node[num] at (0.660,-0.030) {6};
+  \node[lab] at (0.694,-0.028) {山嶺海島都被\\挪移離開本位(6:14)};
+  % 7 kings of the earth
+  \draw[lead] (0.345,-0.015) -- (0.325,0.110);
+  \node[num] at (0.300,-0.030) {7};
+  \node[lab] at (0.334,-0.028) {地上的君王\\(6:15)};
+  % 8 hiding in caves
+  \draw[lead] (0.135,-0.015) -- (0.135,0.045);
+  \node[num] at (0.020,-0.030) {8};
+  \node[lab] at (0.054,-0.028) {都藏在山洞、\\和巖石穴裡(6:15)};
+\end{scope}
+\end{tikzpicture}
+\caption{第六印：星辰落地}
+\label{fig:seal_6th}
+\end{figure}

@@ -343,8 +343,9 @@
 % ---------- Index (sorted by stroke count of the first character) ----------
 \usepackage{imakeidx}
 \makeindex[intoc, columns=2, columnsep=1.5em, title=索引]
+% \linespread sets the line spacing of the index entries (the book's own value is 1.25)
 \indexsetup{level=\chapter*, toclevel=chapter,
-  othercode={\markboth{索引}{索引}\small}}
+  othercode={\markboth{索引}{索引}\small\linespread{1.0}\selectfont}}
 \newcommand{\idx}[2]{\index{#1#2@#2}}   % \idx{stroke count}{term}
 
 

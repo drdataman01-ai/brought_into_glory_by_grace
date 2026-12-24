@@ -1,0 +1,35 @@
+% fig-dragon-beasts-zh.tex
+% The dragon (Satan), the beast from the sea and the beast from the earth (Revelation 12--13).
+% Needs: images/dragon_and_breast.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/dragon_and_breast.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 Satan, the dragon
+  \draw[lead] (0.215,0.790) -- (0.185,0.470);
+  \node[num] at (0.200,0.920) {1};
+  \node[lab] at (0.234,0.922) {龍、就是撒但\\(12:9)};
+  % 2 the beast from the sea
+  \draw[lead] (0.735,0.850) -- (0.655,0.720);
+  \node[num] at (0.740,0.900) {2};
+  \node[lab] at (0.774,0.902) {從海中上來的獸\\(13:1)};
+  % 3 the beast from the earth
+  \draw[lead] (0.835,0.240) -- (0.885,0.220);
+  \node[num] at (0.600,0.300) {3};
+  \node[lab] at (0.634,0.302) {從地中上來的獸\\(13:11)};
+\end{scope}
+\end{tikzpicture}
+\caption{龍、海獸與地獸（12:9；13:1、11）}
+\label{fig:dragon-beasts-zh}
+\end{figure}

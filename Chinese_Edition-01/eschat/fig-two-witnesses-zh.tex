@@ -1,0 +1,46 @@
+% fig-two-witnesses-zh.tex
+% The two witnesses (Revelation 11:3--5).
+% Needs: images/two_witnesses.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/two_witnesses.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 the two witnesses
+  \draw[lead] (0.440,0.825) -- (0.345,0.620);
+  \draw[lead] (0.550,0.800) -- (0.672,0.640);
+  \node[num] at (0.430,0.900) {1};
+  \node[lab] at (0.464,0.902) {兩個\\見證人\\(11:3)};
+  % 2 sackcloth
+  \draw[lead] (0.300,-0.015) -- (0.300,0.200);
+  \node[num] at (0.240,-0.030) {2};
+  \node[lab] at (0.274,-0.028) {穿著毛衣\\(11:3)};
+  % 3 two olive trees
+  \draw[lead] (0.420,1.030) -- (0.385,0.900);
+  \draw[lead] (0.618,1.030) -- (0.655,0.900);
+  \node[num] at (0.420,1.150) {3};
+  \node[lab] at (0.454,1.152) {兩棵\\橄欖樹(11:4)};
+  % 4 two lampstands
+  \draw[lead] (0.430,-0.015) -- (0.415,0.055);
+  \draw[lead] (0.560,-0.015) -- (0.570,0.055);
+  \node[num] at (0.420,-0.030) {4};
+  \node[lab] at (0.454,-0.028) {兩個燈臺\\(11:4)};
+  % 5 fire from their mouths
+  \draw[lead] (0.140,1.007) -- (0.155,0.780);
+  \node[num] at (0.020,1.150) {5};
+  \node[lab] at (0.054,1.152) {有火從他們\\口中出來(11:5)};
+\end{scope}
+\end{tikzpicture}
+\caption{兩個見證人（11:3--5）}
+\label{fig:two-witnesses-zh}
+\end{figure}

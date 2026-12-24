@@ -1,0 +1,55 @@
+% fig-tree-of-life-zh.tex
+% The holy city, the river and the tree of life (Revelation 21:19--22:2).
+% Needs: images/tree_of_life.jpg (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=1\textwidth]{images/tree_of_life.jpg}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 the wall and its foundations
+  \draw[lead] (0.140,0.915) -- (0.140,0.640);
+  \node[num] at (0.020,0.985) {1};
+  \node[lab] at (0.054,0.987) {城牆的根基是用\\各樣寶石修飾的(21:19)};
+  % 2 the glory of God
+  \draw[lead] (0.360,0.845) -- (0.390,0.845);
+  \node[num] at (0.190,0.870) {2};
+  \node[lab] at (0.224,0.872) {有神的榮耀\\光照(21:23)};
+  % 3 the nations walk by its light
+  \draw[lead] (0.215,-0.009) -- (0.215,0.135);
+  \node[num] at (0.020,-0.018) {3};
+  \node[lab] at (0.054,-0.016) {列國要在城的光裡\\行走(21:24)};
+  % 4 the gates
+  \draw[lead] (0.812,0.835) -- (0.775,0.605);
+  \node[num] at (0.800,0.870) {4};
+  \node[lab] at (0.834,0.872) {城門白晝\\總不關閉\\(21:25)};
+  % 5 the throne
+  \draw[lead] (0.700,0.955) -- (0.545,0.840);
+  \node[num] at (0.700,0.985) {5};
+  \node[lab] at (0.734,0.987) {神和羔羊的\\寶座(22:1)};
+  % 6 the river
+  \draw[lead] (0.450,-0.009) -- (0.450,0.100);
+  \node[num] at (0.330,-0.018) {6};
+  \node[lab] at (0.364,-0.016) {生命水的河、\\明亮如水晶(22:1)};
+  % 7 the tree of life
+  \draw[lead] (0.460,0.245) -- (0.460,0.430);
+  \node[num] at (0.395,0.240) {7};
+  \node[lab] at (0.429,0.242) {生命樹、結\\十二樣果子\\(22:2)};
+  % 8 the leaves
+  \draw[lead] (0.650,0.483) -- (0.595,0.450);
+  \node[num] at (0.655,0.500) {8};
+  \node[lab] at (0.689,0.502) {樹上的葉子\\醫治萬民(22:2)};
+\end{scope}
+\end{tikzpicture}
+\caption{聖城、生命水的河與生命樹（21:19--22:2）}
+\label{fig:tree-of-life-zh}
+\end{figure}

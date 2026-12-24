@@ -63,6 +63,8 @@
 \renewcommand{\cfttoctitlefont}{\hfill\Large}
 \renewcommand{\cftaftertoctitle}{\hfill}
 \setlength{\cftbeforechapskip}{0.15em}  % space before each chapter entry
+\setlength{\cftaftertoctitleskip}{20pt} % space below 目錄 (default 40pt)
+\setlength{\cftbeforelottitleskip}{35pt}% space above 表目錄 (default 50pt)
 \setlength{\cftbeforesecskip}{0pt}
 \setlength{\cftbeforesubsecskip}{0pt}
 \setlength{\cftchapnumwidth}{3.5em}
@@ -277,8 +279,8 @@
 
 \usepackage{setspace}
 
-\pretocmd{\tableofcontents}{\begingroup\setstretch{0.95}}{}{}  % TOC line spacing
-\apptocmd{\tableofcontents}{\endgroup}{}{}
+% (TOC line spacing is now set where \tableofcontents is called. A patch here had no
+% effect, because tocloft redefines \tableofcontents at \begin{document}.)
 
 
 % small square checkbox
@@ -358,8 +360,9 @@
 % ---------- Index (sorted by stroke count of the first character) ----------
 \usepackage{imakeidx}
 \makeindex[intoc, columns=2, columnsep=1.5em, title=索引]
+% \linespread sets the line spacing of the index entries (the book's own value is 1.25)
 \indexsetup{level=\chapter*, toclevel=chapter,
-  othercode={\markboth{索引}{索引}\small}}
+  othercode={\markboth{索引}{索引}\small\linespread{1.0}\selectfont}}
 \newcommand{\idx}[2]{\index{#1#2@#2}}   % \idx{stroke count}{term}
 
 
@@ -546,23 +549,27 @@ ISBN：979-8-9825592-3-4 \\
 \input{chapters/revelation_gospel_gray.tex}
 \clearpage
 \vspace*{-1.1in}
-\tableofcontents   % spacing is set by \pretocmd in the preamble
+{%
+\setstretch{0.95}% line spacing of 目錄 (was 1.25 in practice)
+\tableofcontents
+}
 \makeatletter
-\clearpage
-\vspace*{-1.1in}
+% 表目錄 now follows 目錄 directly. To start it on a new page again, replace
+% the next line with: \clearpage \vspace*{-1.1in}
+\vspace*{-0.5cm}
 %\addcontentsline{toc}{chapter}{表目錄}
 {%
-\setlength{\cftafterlottitleskip}{1em}   % space below 表目錄
-  \setstretch{0.95}%
-  \setlength{\cftbeforetabskip}{0.15em}%   same as \cftbeforechapskip in the TOC
+\setlength{\cftafterlottitleskip}{0.6em}   % space below 表目錄
+  \setstretch{0.9}%   was 0.95
+  \setlength{\cftbeforetabskip}{0.05em}%   was 0.15em
   \let\addvspace\@gobble
   \listoftables
 }
 \vspace*{-1cm}
 {%
-\setlength{\cftafterloftitleskip}{1em}   % space below 圖目錄
-  \setstretch{0.95}%
-  \setlength{\cftbeforefigskip}{0.15em}%
+\setlength{\cftafterloftitleskip}{0.6em}   % space below 圖目錄
+  \setstretch{0.9}%   was 0.95
+  \setlength{\cftbeforefigskip}{0.05em}%   was 0.15em
   \let\addvspace\@gobble
   \let\clearpage\relax
 %  \addcontentsline{toc}{chapter}{圖目錄}
@@ -576,6 +583,9 @@ ISBN：979-8-9825592-3-4 \\
 
 % Main Matter
 \clearpage
+% Keep page 1 on the same side as before (the front matter used to end on page xi, an
+% odd page): if it now ends on an even page, add one blank page.
+\ifodd\value{page}\null\thispagestyle{empty}\clearpage\fi
 \pagenumbering{arabic}
 
 \input{chapters/recommendations_gray.tex}

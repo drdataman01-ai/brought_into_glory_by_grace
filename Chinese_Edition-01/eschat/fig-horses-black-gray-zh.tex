@@ -1,0 +1,51 @@
+% fig-horses-black-gray-zh.tex
+% The third and fourth seals (Revelation 6:5--8).
+% Needs: images/horses_black_gray.png (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book; black in the gray edition).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/horses_black_gray.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 black horse
+  \draw[lead] (0.120,-0.020) -- (0.150,0.420);
+  \node[num] at (0.020,-0.040) {1};
+  \node[lab] at (0.054,-0.038) {一匹黑馬\\(6:5)};
+  % 2 scales
+  \draw[lead] (0.375,1.010) -- (0.355,0.785);
+  \node[num] at (0.335,1.220) {2};
+  \node[lab] at (0.369,1.222) {手裡拿著\\天平(6:5)};
+  % 3 the price of wheat
+  \draw[lead] (0.275,1.010) -- (0.312,0.685);
+  \node[num] at (0.060,1.220) {3};
+  \node[lab] at (0.094,1.222) {一錢銀子買\\一升麥子(6:6)};
+  % 4 pale horse
+  \draw[lead] (0.640,-0.020) -- (0.680,0.400);
+  \node[num] at (0.540,-0.040) {4};
+  \node[lab] at (0.574,-0.038) {一匹灰色馬\\(6:8)};
+  % 5 the rider is Death
+  \draw[lead] (0.750,1.010) -- (0.752,0.800);
+  \node[num] at (0.740,1.220) {5};
+  \node[lab] at (0.774,1.222) {名字叫作死\\(6:8)};
+  % 6 Hades follows
+  \draw[lead] (0.600,1.010) -- (0.585,0.700);
+  \node[num] at (0.530,1.220) {6};
+  \node[lab] at (0.564,1.222) {陰府也\\隨著他(6:8)};
+  % 7 sword
+  \draw[lead] (0.893,0.880) -- (0.862,0.835);
+  \node[num] at (0.895,0.950) {7};
+  \node[lab] at (0.929,0.952) {刀劍\\(6:8)};
+\end{scope}
+\end{tikzpicture}
+\caption{第三、四印：黑馬窮、灰馬死}
+\label{fig:horses_black_gray.png}
+\end{figure}
