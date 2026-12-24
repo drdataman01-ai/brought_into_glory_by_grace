@@ -91,7 +91,9 @@
 %\renewcommand{\contentsname}{\Large Contents}
 \renewcommand{\cfttoctitlefont}{\hfill\Large}
 \renewcommand{\cftaftertoctitle}{\hfill}
-\setlength{\cftbeforechapskip}{0.35em}  % was 0.6em; tightened to save a page
+\setlength{\cftbeforechapskip}{0.25em}  % space above each chapter line (was 0.35em)
+\setlength{\cftaftertoctitleskip}{20pt} % space below the "Contents" title (default 40pt)
+\setlength{\cftbeforelottitleskip}{35pt}% space above the "Tables" title (default 50pt)
 \setlength{\cftchapnumwidth}{2em}
 % ---------- Index ----------
 \usepackage{imakeidx}
@@ -474,6 +476,33 @@
 \fi
 
 
+% ----- Copyright -----
+% ----------------------------------------------------------------------
+% Copyright page (verso of the title page)
+% ----------------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\begingroup
+\footnotesize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6\baselineskip}
+
+% ---- Free color eBook (top of the page) ----------------------
+% NOTE: BoxGray is not defined in glory_english.tex, so black!5 (light gray) is used here.
+\begin{tcolorbox}[colback=black!5, colframe=black!85, boxrule=0.4pt, arc=1pt,
+ left=8pt, right=8pt, top=6pt, bottom=6pt]
+\setlength{\parskip}{0.5\baselineskip}
+%\textbf{Free Color eBook}
+Thank you for purchasing the print edition of this book. Every reader who buys the print edition may receive the color eBook free of charge, for convenient reading on electronic devices. To receive your copy, please follow these steps:
+\begin{enumerate}[itemsep=0pt, topsep=2pt, leftmargin=1.5em]
+ \item Take a photo of your proof of purchase, such as a receipt or order confirmation, or simply take a photo of the book itself.
+ \item Email the photo to the author at ck2869@columbia.edu.
+ \item After receiving your email, the author will reply by email with the eBook.
+\end{enumerate}
+%\textbf{Terms of use:}
+The eBook is for the personal use of readers who have purchased the print edition. It may not be copied, distributed, shared, or publicly uploaded in any form. Each eBook contains a unique digital identifier that is linked to the purchaser.
+\end{tcolorbox}
+\par\endgroup   % closes \begingroup above, so this page's spacing does not reach the rest of the book
 
 % =========================
 % Front Matter
@@ -489,20 +518,18 @@
 \footnotesize
 
 \noindent
-© 2026 Chris Kuo
+© 2027 Chris Kuo
 
 \vspace{0.5cm}
 
 \noindent 
 ISBN: 979-8-9825592-2-7\\
-First edition: December, 2026
+First edition: January, 2027
 
 \vspace{0.5cm}
 \noindent All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, scanning, or otherwise, except as permitted under Section 107 or 108 of the 1976 United States Copyright Act, without the prior written permission of the publisher, or in the case of brief quotations embodied in critical reviews and certain other noncommercial uses permitted by copyright law. 
 
 While every effort has been made to ensure the reliability of the information presented in this publication, Innovation Press assumes no responsibility for errors or omissions. However, neither the author nor Innovation Press assumes any liability for damages resulting from the use of the information contained herein. 
-
-The illustrations included in the second edition were created by the author with the assistance of Microsoft Copilot and were subsequently reviewed, edited, and curated for educational purposes.
 
 Email address: ck2869@columbia.edu
 
@@ -538,9 +565,9 @@ then this book is for you.
 \input{chapters/revelation_gospel_en.tex}
 
 \clearpage
-\vspace*{-1.1in}
+\vspace*{-1in}
 {
-\setstretch{1.05}   % was 1.2; tightened to save a page
+\setstretch{1.05}   % was 1.05; tightened to save a page
 \tableofcontents
 }
 
@@ -548,10 +575,10 @@ then this book is for you.
 {%
 \vspace*{-0.5cm}
   \renewcommand{\listtablename}{Tables}%
-  \setlength{\cftafterlottitleskip}{1em}%
+  \setlength{\cftafterlottitleskip}{0.6em}%
   \setstretch{1.0}%
   \setlength{\cfttabindent}{0pt}   % List of Tables: start at the left margin
-  \setlength{\cftbeforetabskip}{0.4em}%
+  \setlength{\cftbeforetabskip}{0.2em}%  space between entries (was 0.4em)
   \let\addvspace\@gobble
   \listoftables
 }
@@ -559,10 +586,10 @@ then this book is for you.
 \vspace*{0.3cm}
 {%
   \renewcommand{\listfigurename}{Figures}%
-  \setlength{\cftafterloftitleskip}{1em}%
+  \setlength{\cftafterloftitleskip}{0.6em}%
   \setstretch{1.0}%
  \setlength{\cftfigindent}{0pt}   % List of Figures: start at the left margin
-  \setlength{\cftbeforefigskip}{0.4em}%
+  \setlength{\cftbeforefigskip}{0.2em}%  space between entries (was 0.4em)
   \let\addvspace\@gobble
   \let\clearpage\relax
   \listoffigures

@@ -1,0 +1,612 @@
+\documentclass[12pt,twoside,openany]{book}   % openright, as in the published book
+
+% ---------- Output mode ----------
+% false = eBook PDF (6 x 9 in, cover included, thumb tabs set inside the edge)
+% true  = KDP paperback interior with bleed (6.125 x 9.25 in, no cover page,
+%         thumb tabs run off the outer edge; choose "Bleed" when uploading)
+\newif\ifKDPBleed
+\KDPBleedfalse
+
+% ---------- Page size (6x9) ----------
+\ifKDPBleed
+\usepackage[
+  paperwidth=6.125in,
+  paperheight=9.25in,
+  inner=1in,
+  outer=1.025in,
+  top=1.125in,
+  bottom=1.125in
+]{geometry}
+\else
+\usepackage[
+  paperwidth=6in,
+  paperheight=9in,
+  inner=1in,
+  outer=0.9in,
+  top=1in,
+  bottom=1in
+]{geometry}
+\fi
+\pagenumbering{arabic}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{etoolbox}                 % load early: \newtoggle is used below
+\PassOptionsToPackage{table}{xcolor}   % row colors in tables
+\usepackage[skins, breakable]{tcolorbox}
+\usepackage{forest,adjustbox}         % tree and fit-to-width for the end-times figures
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning}
+\input{eschat_en/eschat-macros}       % shared styles for the end-times timelines
+\usepackage{eso-pic}                  % thumb tabs on the page edge
+\usepackage{pdfpages}
+\usepackage{setspace}
+\usepackage[multiple]{footmisc}
+% ---------- Font (English) ----------
+\usepackage{fontspec}
+\setmainfont{Baskerville}
+\usepackage{microtype} \emergencystretch=2em
+% If any Chinese characters remain in the text (e.g. a name), uncomment:
+% \usepackage{xeCJK}
+% \setCJKmainfont{KaiTi}
+
+% ---------- Color ----------
+\usepackage{xcolor}
+\definecolor{burgundy}{HTML}{800020}
+
+% ---------- Book palette (one place for all colors) ----------
+\definecolor{GospelMaroon}{RGB}{128,30,45}   % headings, tabs, header text
+\definecolor{GospelCream}{RGB}{253,248,238}  % light backgrounds, table stripes
+\definecolor{GospelGold}{RGB}{196,150,60}    % rules and accents
+\definecolor{PrayerGold}{RGB}{250,240,215}   % prayer box background
+
+% ---------- Typography ----------
+\setlength{\parskip}{0.15cm}
+\setlength{\parindent}{1.5em}
+\linespread{1.1}
+\raggedbottom
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{xurl}                     % breakable URLs in footnotes (Preface)
+\usepackage{ragged2e}
+% ---------- Captions, tables, figures ----------
+% ---------- Float placement ----------
+% Let a figure share a page with text instead of being sent to a page by itself,
+% and put any figure that does get its own page at the top, not the middle.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+\usepackage{caption}
+\captionsetup{labelfont=bf, labelsep=colon}   % "Table 2.1: ...", "Figure 2.1: ..."
+\captionsetup[longtable]{skip=0pt}
+% (book class already numbers tables and figures as 2.1, 2.2, ...)
+
+% ---------- TOC, List of Tables, List of Figures ----------
+\usepackage{tocloft}
+%\renewcommand{\contentsname}{\Large Contents}
+\renewcommand{\cfttoctitlefont}{\hfill\Large}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\setlength{\cftbeforechapskip}{0.35em}  % was 0.6em; tightened to save a page
+\setlength{\cftchapnumwidth}{2em}
+% ---------- Index ----------
+\usepackage{imakeidx}
+\makeindex[intoc, columns=2, columnsep=1.5em, title=Index]
+\indexsetup{level=\chapter*, toclevel=chapter,
+  othercode={\markboth{Index}{Index}}}
+% Small type and single spacing for the index entries (runs inside the two columns);
+% the book's 1.1 line spread is reset to 1.0 here, and the gap between letter groups
+% is cut from 10pt to 5pt.
+\AtBeginDocument{\appto\theindex{\small\linespread{1.0}\selectfont
+  \renewcommand{\indexspace}{\par\vskip 5pt plus 2pt minus 2pt\relax}}}
+  
+  
+\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\cftlottitlefont}{\hfill\Large}
+\def\cftafterlottitle{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\Large}
+\def\cftafterloftitle{\hfill}
+\setlength{\cfttabnumwidth}{2em}
+\setlength{\cftfignumwidth}{2em}
+\setlength{\cftafterlottitleskip}{1em}
+\setlength{\cftafterloftitleskip}{1em}
+\setlength{\cftbeforeloftitleskip}{1em}
+
+\setlist[enumerate]{itemsep=0.8pt, topsep=0pt, parsep=0pt}
+\setlist[itemize]{itemsep=0.8pt, topsep=0pt, parsep=0pt}
+
+% ---------- Unnumbered subsection heading (goes into TOC) ----------
+\newcommand{\subsectiontitle}[1]{%
+  \par\vspace{1em}%
+  {\noindent\normalsize\bfseries\color{GospelMaroon!80} #1\par}%
+  \nobreak\vspace{0.5em}%
+  \addcontentsline{toc}{section}{#1}%
+}
+
+% ---------- Section title (custom) ----------
+\newcommand{\sectiontitle}[1]{%
+  \bigskip
+  {\noindent\large\bfseries\color{GospelMaroon}#1}\par
+  \medskip
+}
+
+% ---------- Scripture box ----------
+\newtoggle{InOuterBox}
+
+\newcommand{\ScriptureListSetup}{%
+    \setlength{\labelwidth}{0.8cm}%
+    \setlength{\labelsep}{0.25cm}%
+    \setlength{\leftmargin}{1.05cm}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+}
+
+\newenvironment{ScriptureBox}
+{%
+  \iftoggle{InOuterBox}{%
+    % inside another box: no frame, so it can split across pages
+    \par\vspace{2pt}\noindent{\color{GospelGold}\rule{\linewidth}{0.4pt}}\par
+    \linespread{1.05}\selectfont
+    \begin{list}{}{\ScriptureListSetup}%
+  }{%
+    % normal case: shaded, breakable box
+    \begin{tcolorbox}[
+        width=\textwidth,
+        center,
+        colback=GospelCream,
+        colframe=GospelGold,
+        enhanced,
+        boxrule=0pt,
+        leftrule=3pt,
+        arc=2pt,
+        breakable,
+        left=0pt,
+        right=6pt,
+        top=4pt,
+        bottom=4pt
+    ]
+    \linespread{1.05}\selectfont
+    \begin{list}{}{\ScriptureListSetup}%
+  }%
+}
+{%
+  \iftoggle{InOuterBox}{%
+    \end{list}%
+    \par\noindent{\color{GospelGold}\rule{\linewidth}{0.4pt}}\par\vspace{2pt}%
+  }{%
+    \end{list}%
+    \end{tcolorbox}%
+  }%
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% ---------- Dialogue box ----------
+\newenvironment{DialogueBox}[1][A Conversation Between Brothers]
+{%
+\begin{tcolorbox}[
+    width=\textwidth,
+    colback=GospelCream,
+    colframe=GospelGold!85!black,
+    colbacktitle=GospelGold!85!black,
+    coltitle=white,
+    fonttitle=\bfseries,
+    arc=2pt,
+    title={#1},
+    halign title=center,
+    boxrule=0.5pt,
+    breakable
+]
+\linespread{1.05}\selectfont
+}
+{%
+\end{tcolorbox}
+}
+
+% ---------- Reader question callout (forest green) ----------
+\definecolor{reflectgreen}{HTML}{2E6B3F}
+\newenvironment{ReaderQuestion}[1][A Question for You]
+{%
+\begin{tcolorbox}[
+    enhanced,
+    breakable,
+    width=\textwidth,
+    colback=reflectgreen!6,
+    colframe=reflectgreen!75,
+    boxrule=0pt,
+    leftrule=3pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    before skip=12pt, after skip=12pt,
+    fonttitle=\bfseries\color{reflectgreen},
+    coltitle=reflectgreen,
+    colbacktitle=reflectgreen!6,
+    title={#1},
+    attach title to upper={\par\smallskip},
+]
+\linespread{1.05}\selectfont
+}
+{%
+\end{tcolorbox}%
+}
+
+
+% ---------- In-depth analysis box (blue) ----------
+\definecolor{indepthblue}{HTML}{1F4E79}
+\newenvironment{InDepth}[1][In-Depth Analysis]
+{%
+\begin{tcolorbox}[
+    enhanced,
+    breakable,
+    width=\textwidth,
+    colback=indepthblue!5,
+    colframe=indepthblue!80,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    before skip=12pt, after skip=12pt,
+    fonttitle=\bfseries,
+    coltitle=white,
+    colbacktitle=indepthblue!80,
+    title={\faSearchPlus\ #1},
+]
+\linespread{1.05}\selectfont
+\setlength{\parindent}{1.5em}%
+}
+{%
+\end{tcolorbox}%
+}
+\newcommand{\InDepthHeading}[1]{%
+  {\noindent\color{indepthblue}\bfseries #1\par}\smallskip}
+% ---------- Scripture box with an observation question ----------
+% \begin{ScriptureBox2}{question} \item[1:1] ... \end{ScriptureBox2}
+% (the question is optional; without it, only the verses are shown)
+\newcommand{\ScriptureQuestionLabel}{\faSearch\ Observe:}
+\NewDocumentEnvironment{ScriptureBox2}{+g}
+{%
+  \begin{tcolorbox}[
+      enhanced,
+      breakable,
+      width=\textwidth,
+      colback=burgundy!6,
+      colframe=burgundy!75,
+      boxrule=0pt,
+      leftrule=3pt,
+      arc=2pt,
+      left=8pt, right=8pt, top=6pt, bottom=6pt,
+      before skip=12pt, after skip=12pt,
+      segmentation style={burgundy!60, dashed, line width=0.4pt},
+      lower separated=true, middle=5pt,
+      before lower={\setlength{\parindent}{0pt}\linespread{1.05}\selectfont},
+  ]
+  \linespread{1.05}\selectfont
+  \begin{list}{}{\ScriptureListSetup}%
+}
+{%
+  \end{list}%
+  \IfValueT{#1}{\tcblower
+    {\color{burgundy}\bfseries\ScriptureQuestionLabel}\ #1}%
+  \end{tcolorbox}%
+}
+
+% One row of a table inside an InDepth box (rows can break across pages)
+\newcommand{\InDepthRow}[3]{%
+  \par\nointerlineskip\noindent
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}|
+                                >{\raggedright\arraybackslash}X|
+                                >{\raggedright\arraybackslash}X}
+  #1 & #2 & #3 \\ \hline
+  \end{tabularx}\par}
+  
+  
+  
+% ---------- Question checkboxes ----------
+\newcommand{\CheckBox}{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}%
+  \raisebox{-0.1em}{\fbox{\rule{0pt}{0.75em}\hspace{0.75em}}}}}
+
+\newcommand{\AskQ}[1]{%
+  \par\noindent
+  \parbox[b]{\dimexpr\linewidth-0.8cm\relax}{#1}%
+  \hfill\CheckBox\par}
+
+\newcommand{\AskItem}[1]{%
+  \parbox[t]{\dimexpr\linewidth-0.8cm\relax}{#1}%
+  \hfill\CheckBox}
+
+% ---------- Headers ----------
+\setlength{\headheight}{22pt}          % 16pt in the last book; more for the lamb icon
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+
+
+\fancyhead[LE]{\includegraphics[height=0.6cm]{images/lamb1.png}\ {\small\color{GospelMaroon} Brought into Glory}}
+\fancyhead[RO]{{\small\color{GospelMaroon}\leftmark}\ \includegraphics[height=0.6cm]{images/lamb1.png}}
+\fancyfoot[LE,RO]{\textcolor{GospelMaroon}{\thepage}}
+% thin gold rule under the running head
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{GospelGold}%
+  \hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+
+\renewcommand{\chaptermark}[1]{%
+  \markboth{Chapter \thechapter\ #1}{}}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[LE,RO]{\textcolor{GospelMaroon}{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---------- Chapters (English) ----------
+\renewcommand{\chaptername}{Chapter}
+\renewcommand{\thechapter}{\arabic{chapter}}
+
+% ---------- Footnotes ----------
+\usepackage{csquotes}
+\setlength{\footnotemargin}{0pt}
+\renewcommand{\footnotelayout}{\raggedright}
+
+% ---------- Symbols ----------
+\usepackage{pifont}
+\usepackage{amssymb}
+\usepackage{fontawesome5}
+
+% =====================================================================
+% Color and design layer (no text changes; all styling lives here)
+% =====================================================================
+
+% ---------- Chapter openers ----------
+% Numbered chapters: a maroon "Chapter n" tag, a maroon title, and a gold rule.
+\newcommand{\ChapterTag}{%
+  \tikz[baseline=(t.base)]\node[fill=GospelMaroon, text=white,
+    rounded corners=3pt, inner xsep=9pt, inner ysep=5pt,
+    font=\Large\bfseries](t){Chapter \thechapter};}
+\titleformat{\chapter}[display]
+  {\SetThumbForChapter\normalfont\raggedright}
+  {\ChapterTag}
+  {0.9em}
+  {\color{GospelMaroon}\huge\bfseries\hyphenpenalty=10000\exhyphenpenalty=10000}
+  [\vspace{0.5em}{\color{GospelGold}\titlerule[1.5pt]}]
+% Unnumbered chapters (Preface, Contents, appendices, Index): title and gold rule.
+\titleformat{name=\chapter,numberless}[display]
+  {\SetThumbForStarred\normalfont\raggedright}
+  {}
+  {0pt}
+  {\color{GospelMaroon}\huge\bfseries\hyphenpenalty=10000\exhyphenpenalty=10000}
+  [\vspace{0.5em}{\color{GospelGold}\titlerule[1.5pt]}]
+\titlespacing*{\chapter}{0pt}{50pt}{30pt}
+
+% ---------- Section headings: left-aligned, no hyphenation ----------
+\newcommand{\SectionMark}{\textcolor{GospelGold}{\rule{0.55em}{0.55em}}\hspace{0.45em}}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\raggedright\color{GospelMaroon}}
+  {\SectionMark\thesection}{0.8em}
+  {\hyphenpenalty=10000\exhyphenpenalty=10000}
+\titleformat{name=\section,numberless}
+  {\normalfont\Large\bfseries\raggedright\color{GospelMaroon}}
+  {}{0pt}
+  {\SectionMark\hyphenpenalty=10000\exhyphenpenalty=10000}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\raggedright\color{GospelMaroon!80}}
+  {\thesubsection}{0.8em}
+  {\hyphenpenalty=10000\exhyphenpenalty=10000}
+
+% ---------- Captions ----------
+\captionsetup{labelfont={bf,color=GospelMaroon}}
+
+% ---------- Tables: maroon rules and cream stripes ----------
+% Ordinary tables: row 1 is the header, stripes start at row 2 (even rows cream).
+% Longtables: row 1 is the caption, row 2 the header, stripes start at row 3 (odd rows cream).
+\AtBeginEnvironment{table}{\rowcolors{2}{white}{GospelCream}%
+  \arrayrulecolor{GospelMaroon!70}}
+\AtBeginEnvironment{longtable}{\rowcolors{3}{GospelCream}{white}%
+  \arrayrulecolor{GospelMaroon!70}}
+
+% ---------- Thumb tabs on the outer page edge ----------
+% Chapters 1-12 get maroon tabs; appendices get gold tabs (A1 ... A6) below them.
+% eBook mode: tabs sit 0.3 in inside the edge (outside KDP's 0.25 in no-bleed margin).
+% Bleed mode: tabs run 0.125 in past the trim line, so they reach the edge after trimming.
+\ifKDPBleed
+  \newcommand{\ThumbInset}{0pt}\newcommand{\ThumbTopShift}{0.125in}
+\else
+  \newcommand{\ThumbInset}{0.3in}\newcommand{\ThumbTopShift}{0pt}
+\fi
+\newtoggle{InAppendix}
+\apptocmd{\appendix}{\global\toggletrue{InAppendix}}{}{}
+\gdef\ThumbText{}
+\newcommand{\ThumbAt}[3]{% #1 = slot, #2 = color, #3 = label
+  \xdef\ThumbY{\the\dimexpr 2.4cm + \ThumbTopShift + 0.95cm*(#1-1)\relax}%
+  \gdef\ThumbColor{#2}\gdef\ThumbText{#3}}
+\newcommand{\SetThumbForChapter}{%
+  \ThumbAt{\number\value{chapter}}{GospelMaroon}{\arabic{chapter}}}
+\newcommand{\SetThumbForStarred}{%
+  \iftoggle{InAppendix}%
+    {\ThumbAt{\number\numexpr\value{chapter}+12\relax}{GospelGold!90!black}%
+       {A\arabic{chapter}}}%
+    {\gdef\ThumbText{}}}
+\newcommand{\ClearThumb}{\global\togglefalse{InAppendix}\gdef\ThumbText{}}
+\tikzset{thumbtab/.style={fill=\ThumbColor, text=white,
+  minimum width=1.05cm, minimum height=0.85cm, inner sep=1pt,
+  font=\footnotesize\bfseries, rounded corners=2pt}}
+% ---------- Physical page count (what KDP sees) ----------
+% \PhysPage counts every page actually written to the PDF. A physical odd page
+% is a right-hand page (recto); its outer edge is on the right.
+\newcount\PhysPage
+\AddToShipoutPictureBG{\global\advance\PhysPage by 1\relax}
+% Start the next page on a right-hand page, adding a blank page if needed.
+% Used before \pagenumbering so that page i and page 1 are both right-hand
+% pages; this keeps odd page numbers on the right, as KDP expects.
+\newcommand{\ClearToRecto}{\clearpage
+  \ifodd\PhysPage\null\thispagestyle{empty}\ClearThumbOnly\clearpage\fi}
+\newcommand{\ClearThumbOnly}{\gdef\ThumbText{}}
+\AddToShipoutPictureBG{%
+  \ifx\ThumbText\empty\else
+  \begin{tikzpicture}[remember picture, overlay]
+    \ifodd\PhysPage   % right-hand page: tab on the right (outer) edge
+      \node[thumbtab, anchor=north east]
+        at ([xshift=-\ThumbInset, yshift=-\ThumbY]current page.north east)
+        {\ifKDPBleed\hspace*{0.15cm}\fi\ThumbText};
+    \else             % left-hand page: tab on the left (outer) edge
+      \node[thumbtab, anchor=north west]
+        at ([xshift=\ThumbInset, yshift=-\ThumbY]current page.north west)
+        {\ThumbText\ifKDPBleed\hspace*{0.15cm}\fi};
+    \fi
+  \end{tikzpicture}\fi}
+
+
+
+
+
+\begin{document}
+
+\ifKDPBleed\else   % the paperback cover is uploaded separately to KDP
+\includepdf[
+  pages=1,
+  fitpaper=true,
+  scale=1
+]{cover/English_ebook_6_9.pdf}
+\fi
+
+
+
+% =========================
+% Front Matter
+% =========================
+
+%\frontmatter
+%\pagenumbering{arabic}
+
+% ----- Copyright -----
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\footnotesize
+
+\noindent
+© 2026 Chris Kuo
+
+\vspace{0.5cm}
+
+\noindent 
+ISBN: 979-8-9825592-2-7\\
+First edition: December, 2026
+
+\vspace{0.5cm}
+\noindent All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, scanning, or otherwise, except as permitted under Section 107 or 108 of the 1976 United States Copyright Act, without the prior written permission of the publisher, or in the case of brief quotations embodied in critical reviews and certain other noncommercial uses permitted by copyright law. 
+
+While every effort has been made to ensure the reliability of the information presented in this publication, Innovation Press assumes no responsibility for errors or omissions. However, neither the author nor Innovation Press assumes any liability for damages resulting from the use of the information contained herein. 
+
+The illustrations included in the second edition were created by the author with the assistance of Microsoft Copilot and were subsequently reviewed, edited, and curated for educational purposes.
+
+Email address: ck2869@columbia.edu
+
+
+\vfill
+
+\noindent The Innovation Press, \\
+\noindent Ann Arbor, MI 
+\begin{figure}[!htbp]
+  \includegraphics[width=0.20\textwidth]{others/innovation_press.png}% Replace example-image with the filename of your image
+\end{figure}
+\vfill
+
+% ----- Dedication (page i, on a right-hand page) -----
+\ClearToRecto
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\large
+My dear friend \rule{2cm}{0.4pt}:
+
+\medskip
+If you sometimes think of heaven, \\
+then this book is for you.
+\end{center}
+\vspace*{\fill}
+
+
+% ----- TOC -----
+% ----- Front Matter -----
+\pagenumbering{roman}
+
+\input{chapters/revelation_gospel_en.tex}
+
+\clearpage
+\vspace*{-1.1in}
+{
+\setstretch{1.05}   % was 1.2; tightened to save a page
+\tableofcontents
+}
+
+\makeatletter
+{%
+\vspace*{-0.5cm}
+  \renewcommand{\listtablename}{Tables}%
+  \setlength{\cftafterlottitleskip}{1em}%
+  \setstretch{1.0}%
+  \setlength{\cfttabindent}{0pt}   % List of Tables: start at the left margin
+  \setlength{\cftbeforetabskip}{0.4em}%
+  \let\addvspace\@gobble
+  \listoftables
+}
+
+\vspace*{0.3cm}
+{%
+  \renewcommand{\listfigurename}{Figures}%
+  \setlength{\cftafterloftitleskip}{1em}%
+  \setstretch{1.0}%
+ \setlength{\cftfigindent}{0pt}   % List of Figures: start at the left margin
+  \setlength{\cftbeforefigskip}{0.4em}%
+  \let\addvspace\@gobble
+  \let\clearpage\relax
+  \listoffigures
+}
+\makeatother
+
+
+% Main Matter
+%\mainmatter
+%\pagenumbering{arabic}
+
+% Main Matter
+\ClearToRecto   % page 1 must be a right-hand page
+\pagenumbering{arabic}
+
+
+
+
+
+\input{chapters/self_preface_en.tex}
+\input{chapters/ch01_en.tex}
+\input{chapters/ch02_en.tex}
+\input{chapters/ch03_en.tex}
+\input{chapters/ch04_en.tex}
+\input{chapters/ch05_en.tex}
+\input{chapters/ch06_en.tex}
+\input{chapters/ch07_en.tex}
+\input{chapters/ch08_en.tex}
+\input{chapters/ch09_en.tex}
+\input{chapters/ch10_en.tex}
+\input{chapters/ch11_en.tex}
+\input{chapters/ch12_en.tex}
+\input{chapters/appendix_qa_en.tex}
+\input{chapters/appendix_endtime_en.tex}
+\input{chapters/appendix_7years_en.tex}
+\input{chapters/appendix_eschatology_en.tex}   % the Millennium and the temples
+\input{chapters/appendix_rapture_en.tex}        % when will the Rapture take place?
+\input{chapters/appendix_teachers_en.tex}
+
+\clearpage
+\ClearThumb   % no thumb tab on the index
+% Index only: no gap between the gold rule and the entries
+\titlespacing*{\chapter}{0pt}{50pt}{0pt}
+\setlength{\multicolsep}{0pt}
+\printindex
+
+\end{document}
