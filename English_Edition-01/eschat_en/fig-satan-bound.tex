@@ -1,0 +1,43 @@
+% fig-satan-bound.tex
+% Satan bound for a thousand years (Revelation 20:1--2).
+% Needs: images/rev20-satan-bound.png (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=0.6\textwidth]{images/rev20-satan-bound.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 angel
+  \draw[lead] (0.715,0.756) -- (0.605,0.756);
+  \node[num] at (0.720,0.775) {1};
+  \node[lab] at (0.777,0.777) {An angel coming\\down out of heaven\\(20:1)};
+  % 2 key
+  \draw[lead] (0.285,0.683) -- (0.425,0.703);
+  \node[num] at (0.000,0.700) {2};
+  \node[lab] at (0.057,0.702) {The key to\\the Abyss\\(20:1)};
+  % 3 chain
+  \draw[lead] (0.795,0.582) -- (0.705,0.575);
+  \node[num] at (0.800,0.600) {3};
+  \node[lab] at (0.857,0.602) {A great\\chain (20:1)};
+  % 4 dragon
+  \draw[lead] (0.655,0.042) -- (0.585,0.135);
+  \node[num] at (0.660,0.060) {4};
+  \node[lab] at (0.717,0.062) {The dragon, that\\ancient serpent,\\who is the devil,\\or Satan (20:2)};
+  % 5 a thousand years
+  \draw[lead] (0.315,0.487) -- (0.425,0.437);
+  \node[num] at (0.000,0.572) {5};
+  \node[lab] at (0.057,0.574) {Bound for a\\thousand\\years (20:2)};
+\end{scope}
+\end{tikzpicture}
+\caption{Satan Bound for a Thousand Years (Revelation 20:1--2)}
+\label{fig:satan-bound}
+\end{figure}

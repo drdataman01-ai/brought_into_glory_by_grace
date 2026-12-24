@@ -1,0 +1,51 @@
+% fig-horses-white-red.tex
+% The first and second seals (Revelation 6:1--4).
+% Needs: images/horses_white_red.png (the clean picture, without words), tikz,
+% and the colour "burgundy" (already defined in the book).
+% To move a label, change its numbers: (0,0) is the bottom left corner of the picture, (1,1) the top right.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={inner sep=0pt},
+  num/.style={circle, fill=burgundy, text=white, font=\sffamily\bfseries\tiny,
+              minimum size=3.5mm, anchor=north west},
+  lab/.style={anchor=north west, align=left, font=\linespread{1}\scriptsize,
+              fill=white, inner sep=1.2pt},
+  lead/.style={burgundy, line width=0.6pt, -{Circle[length=1.4mm,width=1.4mm]},
+               preaction={draw=white, line width=1.8pt, -}}]
+\node[anchor=south west] (art) at (0,0)
+  {\includegraphics[width=\textwidth]{images/horses_white_red.png}};
+\begin{scope}[x={(art.south east)}, y={(art.north west)}]
+  % 1 white horse
+  \draw[lead] (0.130,-0.020) -- (0.165,0.380);
+  \node[num] at (0.020,-0.040) {1};
+  \node[lab] at (0.054,-0.038) {A white horse\\(6:2)};
+  % 2 bow
+  \draw[lead] (0.380,1.010) -- (0.365,0.800);
+  \node[num] at (0.270,1.220) {2};
+  \node[lab] at (0.304,1.222) {Its rider held\\a bow (6:2)};
+  % 3 crown
+  \draw[lead] (0.190,1.010) -- (0.225,0.850);
+  \node[num] at (0.010,1.220) {3};
+  \node[lab] at (0.044,1.222) {He was given\\a crown (6:2)};
+  % 4 conquest
+  \draw[lead] (0.330,-0.020) -- (0.300,0.360);
+  \node[num] at (0.240,-0.040) {4};
+  \node[lab] at (0.274,-0.038) {A conqueror bent\\on conquest (6:2)};
+  % 5 red horse
+  \draw[lead] (0.850,-0.020) -- (0.800,0.380);
+  \node[num] at (0.750,-0.040) {5};
+  \node[lab] at (0.784,-0.038) {A fiery red\\horse (6:4)};
+  % 6 killing each other
+  \draw[lead] (0.620,1.010) -- (0.645,0.700);
+  \node[num] at (0.490,1.220) {6};
+  \node[lab] at (0.524,1.222) {To make people\\kill each other (6:4)};
+  % 7 large sword
+  \draw[lead] (0.830,1.010) -- (0.785,0.890);
+  \node[num] at (0.800,1.220) {7};
+  \node[lab] at (0.834,1.222) {A large\\sword (6:4)};
+\end{scope}
+\end{tikzpicture}
+\caption{The 1st and 2nd Seals}
+\label{fig:horses_white_red.png}
+\end{figure}
