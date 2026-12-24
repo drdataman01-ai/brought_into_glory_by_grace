@@ -7,6 +7,13 @@
 \newif\ifKDPBleed
 \KDPBleedfalse
 
+% ---------- Cover page ----------
+% false = KDP paperback interior (no cover page; upload the PDF as it is, with "No Bleed")
+% true  = eBook PDF with the cover as page 1
+% Never delete the cover from a finished PDF: that swaps the left and right pages.
+\newif\ifShowCover
+\ShowCovertrue
+
 % ---------- Page size (6x9) ----------
 \ifKDPBleed
 \usepackage[
@@ -467,7 +474,7 @@
 
 \begin{document}
 
-\ifKDPBleed\else   % the paperback cover is uploaded separately to KDP
+\ifShowCover   % the paperback cover is uploaded separately to KDP
 \includepdf[
   pages=1,
   fitpaper=true,
@@ -497,10 +504,10 @@ Thank you for purchasing the print edition of this book. Every reader who buys t
 \begin{enumerate}[itemsep=0pt, topsep=2pt, leftmargin=1.5em]
  \item Take a photo of your proof of purchase, such as a receipt or order confirmation, or simply take a photo of the book itself.
  \item Email the photo to the author at ck2869@columbia.edu.
- \item After receiving your email, the author will reply by email with the eBook.
+ \item After receiving your email, the author will reply with the eBook.
 \end{enumerate}
 %\textbf{Terms of use:}
-The eBook is for the personal use of readers who have purchased the print edition. It may not be copied, distributed, shared, or publicly uploaded in any form. Each eBook contains a unique digital identifier that is linked to the purchaser.
+%The eBook is for the personal use of readers who have purchased the print edition. It may not be copied, distributed, shared, or publicly uploaded in any form. Each eBook contains a unique digital identifier that is linked to the purchaser.
 \end{tcolorbox}
 \par\endgroup   % closes \begingroup above, so this page's spacing does not reach the rest of the book
 
@@ -512,15 +519,15 @@ The eBook is for the personal use of readers who have purchased the print editio
 %\pagenumbering{arabic}
 
 % ----- Copyright -----
-\clearpage
-\thispagestyle{empty}
-\vspace*{\fill}
+%\clearpage
+%\thispagestyle{empty}
+%\vspace*{\fill}
 \footnotesize
+\vspace{0.5cm}
 
 \noindent
 © 2027 Chris Kuo
 
-\vspace{0.5cm}
 
 \noindent 
 ISBN: 979-8-9825592-2-7\\
@@ -531,10 +538,10 @@ First edition: January, 2027
 
 While every effort has been made to ensure the reliability of the information presented in this publication, Innovation Press assumes no responsibility for errors or omissions. However, neither the author nor Innovation Press assumes any liability for damages resulting from the use of the information contained herein. 
 
-Email address: ck2869@columbia.edu
+%Email address: ck2869@columbia.edu
 
 
-\vfill
+%\vfill
 
 \noindent The Innovation Press, \\
 \noindent Ann Arbor, MI 
