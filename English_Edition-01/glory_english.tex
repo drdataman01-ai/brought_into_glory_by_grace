@@ -10,9 +10,11 @@
 % ---------- Cover page ----------
 % false = KDP paperback interior (no cover page; upload the PDF as it is, with "No Bleed")
 % true  = eBook PDF with the cover as page 1
-% Never delete the cover from a finished PDF: that swaps the left and right pages.
+% FOR THE KDP PAPERBACK: use \ShowCoverfalse and recompile. Never delete the cover
+% from a finished PDF (e.g. in Preview): that swaps the left and right pages, puts the
+% thumb tabs in the gutter, and KDP rejects the file with "Insufficient gutter".
 \newif\ifShowCover
-\ShowCovertrue
+\ShowCoverfalse
 
 % ---------- Page size (6x9) ----------
 \ifKDPBleed
